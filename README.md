@@ -3,8 +3,9 @@
 [lantiosity](https://lantiosity.github.io/) 的个人主页：在电路板与代码之间，把想法做成能运行的东西。
 
 - **在线访问**：<https://lantiosity.github.io/>
+- **LanStock 产品主页**：<https://lantiosity.github.io/LanStock/>（同仓库子站点）
 - **仓库**：<https://github.com/lantiosity/lantiosity.github.io>
-- **技术形态**：纯静态 HTML / CSS / JavaScript，无框架、无运行时依赖、无第三方 CDN
+- **技术形态**：个人主页为纯静态 HTML / CSS / JavaScript，无框架、无第三方 CDN；LanStock 子站点为 Vite + TypeScript，构建产物同批发布到 GitHub Pages
 
 ![桌面端首屏预览](docs/preview-desktop.jpg)
 
@@ -38,7 +39,7 @@
 
 | 项目 | 主页引用的事实 | 链接 |
 | --- | --- | --- |
-| LanStock | 本地优先、多端同步的电子元器件库存软件；立创订单 / 扫码 / 商城 / 手动入库、BOM 齐套与 FIFO、可撤销流水、Git 端到端加密同步、团队服务器、Windows / Linux / Android / Web；软件源码未公开 | [产品主页](https://lantiosity.github.io/LanStock-Homepage/) · [公开说明](https://github.com/lantiosity/LanStock-Homepage) |
+| LanStock | 本地优先、多端同步的电子元器件库存软件；立创订单 / 扫码 / 商城 / 手动入库、BOM 齐套与 FIFO、可撤销流水、Git 端到端加密同步、团队服务器、Windows / Linux / Android / Web；软件源码未公开 | [产品主页](https://lantiosity.github.io/LanStock/) · [主页源码](https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock) |
 | 珞珈课寻 | 武汉大学全校课表检索 Windows 便携桌面版，数据落盘加密，覆盖 2021–2026 学年，最新版 v1.1.4 | [仓库](https://github.com/lantiosity/WHUCourseSeek-app) · [Releases](https://github.com/lantiosity/WHUCourseSeek-app/releases/latest) |
 | IP6557 快充监测模块 | STM32F103C6T6A 固件；INA226 计量、ST7735 显示、能量与时长统计、NTC 风扇调速 | [仓库](https://github.com/lantiosity/IP6557-FastChargeModule) |
 | WireLink 远程烧录器 | ESP32-S3 固件（CMSIS-DAP、USB、Wi-Fi、BLE）与 Windows 主机（C#）；作者描述中的名称 “WireLink” | [固件](https://github.com/lantiosity/Remote-Programmer-Firmware) · [主机](https://github.com/lantiosity/Remote-Programmer-Host) |
@@ -64,6 +65,26 @@ python -m http.server 4173 --bind 127.0.0.1
 
 也可以直接用浏览器打开 `index.html`；字体、头像、脚本均使用相对路径。
 
+## LanStock 产品主页（子站点）
+
+原 `LanStock-Homepage` 仓库中开发的产品主页已迁入本仓库的 [`LanStock/`](LanStock/) 目录，对外地址统一为 **<https://lantiosity.github.io/LanStock/>**。旧地址 `/LanStock-Homepage/` 不再保留或跳转。
+
+- **源码与说明**：[LanStock/README.md](LanStock/README.md)
+- **技术栈**：Vite 8 + TypeScript 7 + 自托管字体，使用真实的 LanStock 0.1.1 产品截图，支持响应式、键盘操作与 `prefers-reduced-motion`
+- **构建**：在 `LanStock/` 目录执行 `pnpm install` 与 `pnpm run build`，产物输出到 `LanStock/dist/`；根仓库 Pages 工作流会把它原样发布到 `_site/LanStock/`
+- **本地预览与测试**：
+
+  ```powershell
+  cd LanStock
+  pnpm install
+  pnpm run build
+  pnpm run preview
+  pnpm exec playwright test
+  pnpm run test:a11y
+  ```
+
+- **资源更新**：截图更新、字体子集与分享图生成见 [LanStock/README.md](LanStock/README.md) 的“更新素材”一节。
+
 ## 修改指南
 
 ```text
@@ -81,6 +102,10 @@ python -m http.server 4173 --bind 127.0.0.1
 │  ├─ subset-fonts.py             # 按页面用字重新裁剪中文字体
 │  ├─ generate-assets.py          # 重新生成 OG 分享图
 │  └─ og-template.html            # 1200×630 分享图模板
+├─ LanStock/                      # LanStock 产品主页子站点（Vite + TypeScript）
+│  ├─ index.html / src/ / public/ # 页面、交互、截图、字体与图标
+│  ├─ scripts/ / tests/           # 素材生成、OG 生成、axe 审计与 e2e
+│  └─ README.md                   # 子站点开发、测试与更新说明
 └─ .github/workflows/pages.yml    # GitHub Pages 自动部署
 ```
 
@@ -101,6 +126,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
   修改 `scripts/og-template.html` 后可用同一命令重新输出 `assets/images/og-cover.png`。
 - **更新邮箱**：搜索 `ytisoitnal@outlook.com`，同步修改邮件按钮的 `href`、复制按钮的 `data-copy-email`，以及移动端菜单底部的邮箱链接。
+- **修改 LanStock 子站点**：编辑 `LanStock/index.html`、`LanStock/src/` 或 `LanStock/public/`，详细命令见 [LanStock/README.md](LanStock/README.md)。若改动页面地址，请同步更新 `LanStock/index.html` 的 canonical / Open Graph / JSON-LD、`LanStock/public/sitemap.xml`、`LanStock/public/robots.txt` 与 `LanStock/tests/site.spec.ts`。
 
 ## 验证
 
@@ -110,6 +136,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - **回归测试 56 项全部通过**：默认浅色与刷新后主题记忆、跳到主内容链接、移动菜单（焦点进入 / Esc 关闭 / 焦点返回 / 背景 `inert` / 锁定滚动）、作品筛选（含筛选后无空白卡片的即时呈现）、复制邮箱及按钮状态复位、滚动高亮、`prefers-reduced-motion` 降级、关闭 JavaScript 时的可读可导航降级。
 - **DOM 与 SEO 审核 23 项通过**：唯一 H1、标题层级不跳级、全部图片有替代文本、内部锚点均可达、ARIA 引用有效、`target="_blank"` 均带 `noopener`、canonical / Open Graph / JSON-LD 与自定义 404 正常。
 - **HTML 与可访问性**：`html-validate` 对 `index.html` 与 `404.html` 均无报错；axe-core 4.10.3 在浅色桌面、深色桌面、移动菜单展开态与 404 页上均为 **0 违规**。渐变及叠层背景上的对比度被 axe 归为需人工判断项（incomplete）；关键文字配色已另行计算对比度，作品示意中的浅色小字也已加深到可读标准。
+- **LanStock 子站点**：`pnpm run build`（`tsc --noEmit` + Vite 8）通过；12 项 Playwright 端到端场景在独立预览与合并后的 `/LanStock/` 子路径下均通过；11 组 axe 扫描累计 528 项规则检查，0 违规。
 - **Lighthouse 13.9.1（本地预览，移动端）**：性能 **95** / 无障碍 **100** / 最佳实践 **100** / SEO **100**（FCP 1.4 s、LCP 1.4 s、TBT 260 ms、CLS 0.013）。线上 GitHub Pages 的得分会随网络与 CDN 条件略有浮动。
 
 ## 部署
@@ -117,11 +144,13 @@ python -m http.server 4173 --bind 127.0.0.1
 仓库使用 GitHub Actions 官方 Pages 工作流（`.github/workflows/pages.yml`）：
 
 1. 推送到 `main`（或在 Actions 页面手动 `workflow_dispatch`）即触发部署；
-2. 工作流只打包公开静态文件到 `_site/`，再上传并部署到 GitHub Pages；
+2. 工作流先准备个人主页静态文件到 `_site/`，再安装 `LanStock/` 的锁定依赖、执行 `pnpm run build`，并把 `LanStock/dist/` 复制到 `_site/LanStock/`；随后整包上传并部署到 GitHub Pages；
 3. 仓库 Settings → Pages → Source 应为 **GitHub Actions**；
 4. 自定义域名不需要 `CNAME`，默认地址即 <https://lantiosity.github.io/>。
 
+原独立仓库 `lantiosity/LanStock-Homepage` 仅作为历史备份保留且已停用 Pages，后续开发与发布均以本仓库为准；`LanStock` 仓库名继续预留给 LanStock 正式发布的软件。
+
 ## 许可与素材
 
-- 字体：Noto Serif SC、Noto Sans SC、Space Grotesk、IBM Plex Mono、Instrument Serif，均按 SIL Open Font License 1.1 使用；许可原文见 `assets/fonts/licenses/`。
+- 个人主页字体：Noto Serif SC、Noto Sans SC、Space Grotesk、IBM Plex Mono、Instrument Serif，均按 SIL Open Font License 1.1 使用；许可原文见 `assets/fonts/licenses/`。LanStock 子站点使用 Noto Serif SC、Manrope、JetBrains Mono，许可原文见 `LanStock/public/licenses/`。
 - 页面代码、文案与个人素材归 lantiosity 所有；引用到的项目名称、截图与头像版权归各自作者所有，未随仓库授予额外许可。

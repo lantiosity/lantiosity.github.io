@@ -1,0 +1,29 @@
+{
+  "name": "lanstock-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LanStock 产品主页 — 本地优先、多端同步的电子元器件库存管理软件",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "assets": "node scripts/prepare-assets.mjs",
+    "og": "node scripts/generate-og.mjs",
+    "test:e2e": "pnpm run build && playwright test",
+    "test:a11y": "node scripts/audit.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource-variable/noto-serif-sc": "^6.0.0",
+    "lucide": "^1.96.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

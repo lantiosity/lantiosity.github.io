@@ -31,6 +31,31 @@ jobs:
           cp index.html 404.html robots.txt sitemap.xml site.webmanifest _site/
           touch _site/.nojekyll
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: LanStock/pnpm-lock.yaml
+
+      - name: Install LanStock dependencies
+        working-directory: LanStock
+        run: pnpm install --frozen-lockfile
+
+      - name: Build LanStock page
+        working-directory: LanStock
+        run: pnpm run build
+
+      - name: Publish LanStock page into site
+        run: |
+          mkdir -p _site/LanStock
+          cp -R LanStock/dist/. _site/LanStock/
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
