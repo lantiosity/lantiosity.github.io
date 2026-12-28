@@ -6,8 +6,7 @@
   <title>404 — 这一页还没被做出来 · lantiosity</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f4f2fb">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <link rel="icon" href="data:,">
   <style>
     @font-face { font-family: "Noto Serif SC"; src: url("/assets/fonts/noto-serif-sc-900.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
     @font-face { font-family: "Noto Sans SC"; src: url("/assets/fonts/noto-sans-sc.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
@@ -63,10 +62,9 @@
     .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 48px); }
     header { padding-top: 28px; }
     .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 8px 20px -10px rgba(43, 29, 128, 0.55); }
-    .brand b { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.025em; }
-    .brand span { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+    .brand { display: inline-flex; align-items: baseline; gap: 8px; }
+    .brand b { font-size: 1.22rem; font-weight: 700; letter-spacing: -0.025em; }
+    .brand span { font-family: var(--mono); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
     .status { font-family: var(--mono); font-size: 0.63rem; font-weight: 500; letter-spacing: 0.1em; color: var(--muted); }
     .status b { color: var(--primary-strong); }
     main { flex: 1; display: flex; align-items: center; padding: clamp(38px, 6vw, 78px) 0 clamp(48px, 7vw, 88px); }
@@ -121,7 +119,6 @@
   <header>
     <div class="wrap bar">
       <a class="brand" href="/" aria-label="lantiosity，回到主页">
-        <img src="/assets/images/logo-mark.svg" width="36" height="36" alt="">
         <b>lantiosity</b><span>/ workbench</span>
       </a>
       <span class="status"><b>ERROR 404</b> / PAGE NOT FOUND</span>

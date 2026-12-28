@@ -25,6 +25,7 @@
 ## 设计
 
 - **主色**：冷调浅薰衣草 `#f4f2fb`、深靛蓝 `#16142d`、蓝紫主色 `#5a4cf2` / `#4938d6`，辅以 `#9d8bff`、`#57b0ff`。
+- **纯文字品牌**：页头、页脚、404 与分享图统一使用 `lantiosity / workbench` 文字字标，不加载图形 Logo、favicon 或应用图标；`site.webmanifest` 只保留站点名称、语言与主题色。
 - **字体**：标题用思源宋体（Noto Serif SC 900），中文正文用 Noto Sans SC，西文与数字用 Space Grotesk，标签用 IBM Plex Mono，斜体点缀用 Instrument Serif。全部自托管并按页面实际用字裁剪为 WOFF2，总计约 240 KB，不请求第三方字体服务。
 - **视觉母题**：一块蓝紫色概念电路板（头像、终端、走线与波形），粗宋体大标题，工程标签式小字，网格与坐标点，卡片内的项目界面示意。
 - **动效**：滚动渐显、跑马灯、走线上的信号脉冲、波形与印章旋转；全部尊重 `prefers-reduced-motion`。
@@ -73,13 +74,12 @@ python -m http.server 4173 --bind 127.0.0.1
 │  ├─ css/styles.css              # 设计变量、布局、组件、主题、响应式与动效
 │  ├─ js/main.js                  # 主题、移动菜单、滚动监听、筛选、复制邮箱
 │  ├─ fonts/                      # 自托管 WOFF2 与 OFL 许可文本
-│  └─ images/                     # 头像、Logo、LanStock 截图、应用图标、分享图
-├─ favicon.svg / favicon.ico
-├─ site.webmanifest               # 可安装 Web App 清单
+│  └─ images/                     # 头像、LanStock 截图、OG 分享图
+├─ site.webmanifest               # 站点名称、语言与主题色（不含图标）
 ├─ robots.txt / sitemap.xml
 ├─ scripts/
 │  ├─ subset-fonts.py             # 按页面用字重新裁剪中文字体
-│  ├─ generate-assets.py          # 重新生成图标、favicon 与 OG 分享图
+│  ├─ generate-assets.py          # 重新生成 OG 分享图
 │  └─ og-template.html            # 1200×630 分享图模板
 └─ .github/workflows/pages.yml    # GitHub Pages 自动部署
 ```
@@ -93,7 +93,7 @@ python -m http.server 4173 --bind 127.0.0.1
   ```
 
   该脚本会扫描 `index.html`、`404.html`、`scripts/og-template.html` 与 `assets/js/main.js` 的实际用字并重建 `assets/fonts/*.woff2`。如果浏览器出现个别回退字体，优先检查是否漏跑了这一步。
-- **重做分享图与图标**：安装 `pip install playwright pillow` 并执行 `python -m playwright install chromium`，然后运行：
+- **重做分享图**：安装 `pip install playwright` 并执行 `python -m playwright install chromium`，然后运行：
 
   ```powershell
   python scripts/generate-assets.py
@@ -110,7 +110,7 @@ python -m http.server 4173 --bind 127.0.0.1
 - **回归测试 56 项全部通过**：默认浅色与刷新后主题记忆、跳到主内容链接、移动菜单（焦点进入 / Esc 关闭 / 焦点返回 / 背景 `inert` / 锁定滚动）、作品筛选（含筛选后无空白卡片的即时呈现）、复制邮箱及按钮状态复位、滚动高亮、`prefers-reduced-motion` 降级、关闭 JavaScript 时的可读可导航降级。
 - **DOM 与 SEO 审核 23 项通过**：唯一 H1、标题层级不跳级、全部图片有替代文本、内部锚点均可达、ARIA 引用有效、`target="_blank"` 均带 `noopener`、canonical / Open Graph / JSON-LD 与自定义 404 正常。
 - **HTML 与可访问性**：`html-validate` 对 `index.html` 与 `404.html` 均无报错；axe-core 4.10.3 在浅色桌面、深色桌面、移动菜单展开态与 404 页上均为 **0 违规**。渐变及叠层背景上的对比度被 axe 归为需人工判断项（incomplete）；关键文字配色已另行计算对比度，作品示意中的浅色小字也已加深到可读标准。
-- **Lighthouse 13.9.1（本地预览，移动端）**：性能 **97** / 无障碍 **100** / 最佳实践 **100** / SEO **100**（FCP 1.6 s、LCP 1.6 s、TBT 170 ms、CLS 0.013）。线上 GitHub Pages 的得分会随网络与 CDN 条件略有浮动。
+- **Lighthouse 13.9.1（本地预览，移动端）**：性能 **95** / 无障碍 **100** / 最佳实践 **100** / SEO **100**（FCP 1.4 s、LCP 1.4 s、TBT 260 ms、CLS 0.013）。线上 GitHub Pages 的得分会随网络与 CDN 条件略有浮动。
 
 ## 部署
 
