@@ -1,0 +1,127 @@
+# lantiosity.github.io
+
+[lantiosity](https://lantiosity.github.io/) 的个人主页：在电路板与代码之间，把想法做成能运行的东西。
+
+- **在线访问**：<https://lantiosity.github.io/>
+- **仓库**：<https://github.com/lantiosity/lantiosity.github.io>
+- **技术形态**：纯静态 HTML / CSS / JavaScript，无框架、无运行时依赖、无第三方 CDN
+
+![桌面端首屏预览](docs/preview-desktop.jpg)
+
+![手机端首屏预览](docs/preview-mobile.jpg)
+
+[查看完整桌面端长图](docs/preview-full.jpg)
+
+## 页面内容
+
+| 区块 | 内容 |
+| --- | --- |
+| 首屏 | 蓝紫色概念电路板、个人介绍、六个作品入口与概览数字 |
+| 01 / 作品 | LanStock 产品、珞珈课寻、IP6557 快充监测模块、WireLink 远程烧录器、dsh-token-fee、AStockHelper；可按「全部 / 硬件 × 固件 / 软件 × 工具」筛选 |
+| 02 / 做法 | 四条做东西的原则与一句自勉 |
+| 03 / 关于 | 自我介绍、个人 ID 卡与常用工具清单 |
+| 04 / 联系 | 邮件链接、一键复制邮箱、GitHub 入口 |
+
+## 设计
+
+- **主色**：冷调浅薰衣草 `#f4f2fb`、深靛蓝 `#16142d`、蓝紫主色 `#5a4cf2` / `#4938d6`，辅以 `#9d8bff`、`#57b0ff`。
+- **字体**：标题用思源宋体（Noto Serif SC 900），中文正文用 Noto Sans SC，西文与数字用 Space Grotesk，标签用 IBM Plex Mono，斜体点缀用 Instrument Serif。全部自托管并按页面实际用字裁剪为 WOFF2，总计约 240 KB，不请求第三方字体服务。
+- **视觉母题**：一块蓝紫色概念电路板（头像、终端、走线与波形），粗宋体大标题，工程标签式小字，网格与坐标点，卡片内的项目界面示意。
+- **动效**：滚动渐显、跑马灯、走线上的信号脉冲、波形与印章旋转；全部尊重 `prefers-reduced-motion`。
+- **主题**：默认浅色，右上角可切换深色并写入 `localStorage`；两套配色各自校验对比度。
+- **可访问性**：语义化地标、跳至主内容链接、可见键盘焦点、移动端菜单支持 Esc 关闭与 `inert` 背景、筛选按钮带 `aria-pressed` 与实时状态播报、所有装饰性 SVG 标记为 `aria-hidden`。
+
+## 作品与事实来源
+
+主页只使用公开可核实的信息，未虚构姓名、学历、职位、所在地或经历。资料核对日期：2026-12-29。
+
+| 项目 | 主页引用的事实 | 链接 |
+| --- | --- | --- |
+| LanStock | 本地优先、多端同步的电子元器件库存软件；立创订单 / 扫码 / 商城 / 手动入库、BOM 齐套与 FIFO、可撤销流水、Git 端到端加密同步、团队服务器、Windows / Linux / Android / Web；软件源码未公开 | [产品主页](https://lantiosity.github.io/LanStock-Homepage/) · [公开说明](https://github.com/lantiosity/LanStock-Homepage) |
+| 珞珈课寻 | 武汉大学全校课表检索 Windows 便携桌面版，数据落盘加密，覆盖 2021–2026 学年，最新版 v1.1.4 | [仓库](https://github.com/lantiosity/WHUCourseSeek-app) · [Releases](https://github.com/lantiosity/WHUCourseSeek-app/releases/latest) |
+| IP6557 快充监测模块 | STM32F103C6T6A 固件；INA226 计量、ST7735 显示、能量与时长统计、NTC 风扇调速 | [仓库](https://github.com/lantiosity/IP6557-FastChargeModule) |
+| WireLink 远程烧录器 | ESP32-S3 固件（CMSIS-DAP、USB、Wi-Fi、BLE）与 Windows 主机（C#）；作者描述中的名称 “WireLink” | [固件](https://github.com/lantiosity/Remote-Programmer-Firmware) · [主机](https://github.com/lantiosity/Remote-Programmer-Host) |
+| dsh-token-fee | DeepSeek Harness 网页端实时费用胶囊；供应商 / 模型拆账、峰谷分时、子代理计入；MIT；npm 版本 0.6.2 | [仓库](https://github.com/lantiosity/dsh-token-fee) · [npm](https://www.npmjs.com/package/@lantiosity/dsh-token-fee) |
+| AStockHelper | A 股实时行情桌面小组件；TickDB WebSocket、WinForms + WebView2、自选股搜索与涨跌显示；MIT | [仓库](https://github.com/lantiosity/AStockHelper) |
+
+其他说明：
+
+- **头像**：来自 GitHub 公开头像（`avatars.githubusercontent.com/u/64532960`），本地转为 WebP 使用。
+- **LanStock 截图**：来自公开产品主页的界面实拍（演示数据），已注明“界面实拍 / 界面示意”。
+- **联系邮箱**：`ytisoitnal@outlook.com`，来自公开仓库 WHUCourseSeek-app 的 README。如需更换，请同时替换 [index.html](index.html) 中两处 `ytisoitnal@outlook.com`（`mailto:` 链接与复制按钮的 `data-copy-email`）。
+- 卡片里的终端、课表、充电读数、费用与行情数字均为**界面示意**，不代表实时数据或真实账单。
+- 公开仓库不等于已授予开源许可：只有明确标注 MIT 的项目使用了“MIT”字样，其余只写“查看仓库 / 公开说明”。
+
+## 本地预览
+
+无需安装依赖，在仓库根目录启动任意静态文件服务器：
+
+```powershell
+python -m http.server 4173 --bind 127.0.0.1
+# 打开 http://127.0.0.1:4173/
+```
+
+也可以直接用浏览器打开 `index.html`；字体、头像、脚本均使用相对路径。
+
+## 修改指南
+
+```text
+.
+├─ index.html                     # 页面内容、SEO、JSON-LD、SVG 图标符号
+├─ 404.html                       # 自包含的蓝紫色 404 页
+├─ assets/
+│  ├─ css/styles.css              # 设计变量、布局、组件、主题、响应式与动效
+│  ├─ js/main.js                  # 主题、移动菜单、滚动监听、筛选、复制邮箱
+│  ├─ fonts/                      # 自托管 WOFF2 与 OFL 许可文本
+│  └─ images/                     # 头像、Logo、LanStock 截图、应用图标、分享图
+├─ favicon.svg / favicon.ico
+├─ site.webmanifest               # 可安装 Web App 清单
+├─ robots.txt / sitemap.xml
+├─ scripts/
+│  ├─ subset-fonts.py             # 按页面用字重新裁剪中文字体
+│  ├─ generate-assets.py          # 重新生成图标、favicon 与 OG 分享图
+│  └─ og-template.html            # 1200×630 分享图模板
+└─ .github/workflows/pages.yml    # GitHub Pages 自动部署
+```
+
+- **改配色**：编辑 `assets/css/styles.css` 顶部的 `:root` 与 `:root[data-theme="dark"]` 变量。作品示意图内使用的是固定色板，避免随主题变化影响可读性。
+- **改文案 / 换项目**：直接编辑 `index.html`。项目卡片使用 `data-work-item` 与 `data-category="hardware|software"`，筛选逻辑会自动统计可见数量；如增删作品，请同步更新筛选按钮的数字与“六件作品”等文字。
+- **新增中文字符**：先安装 `pip install fonttools brotli`，从 [google/fonts](https://github.com/google/fonts) 下载脚本头部列出的五个 TTF 源文件到任意目录，然后执行：
+
+  ```powershell
+  python scripts/subset-fonts.py --sources <字体源目录>
+  ```
+
+  该脚本会扫描 `index.html`、`404.html`、`scripts/og-template.html` 与 `assets/js/main.js` 的实际用字并重建 `assets/fonts/*.woff2`。如果浏览器出现个别回退字体，优先检查是否漏跑了这一步。
+- **重做分享图与图标**：安装 `pip install playwright pillow` 并执行 `python -m playwright install chromium`，然后运行：
+
+  ```powershell
+  python scripts/generate-assets.py
+  ```
+
+  修改 `scripts/og-template.html` 后可用同一命令重新输出 `assets/images/og-cover.png`。
+- **更新邮箱**：搜索 `ytisoitnal@outlook.com`，同步修改邮件按钮的 `href`、复制按钮的 `data-copy-email`，以及移动端菜单底部的邮箱链接。
+
+## 验证
+
+开发过程中用 Playwright（Chromium）、axe-core、html-validate 与 Lighthouse 对最终构建做了检查：
+
+- **响应式**：在 1920 / 1440 / 1280 / 1024 / 940 / 768 / 390 / 320 px 视口逐区截图检查；所有视口 `scrollWidth === clientWidth`，无横向滚动。
+- **回归测试 56 项全部通过**：默认浅色与刷新后主题记忆、跳到主内容链接、移动菜单（焦点进入 / Esc 关闭 / 焦点返回 / 背景 `inert` / 锁定滚动）、作品筛选（含筛选后无空白卡片的即时呈现）、复制邮箱及按钮状态复位、滚动高亮、`prefers-reduced-motion` 降级、关闭 JavaScript 时的可读可导航降级。
+- **DOM 与 SEO 审核 23 项通过**：唯一 H1、标题层级不跳级、全部图片有替代文本、内部锚点均可达、ARIA 引用有效、`target="_blank"` 均带 `noopener`、canonical / Open Graph / JSON-LD 与自定义 404 正常。
+- **HTML 与可访问性**：`html-validate` 对 `index.html` 与 `404.html` 均无报错；axe-core 4.10.3 在浅色桌面、深色桌面、移动菜单展开态与 404 页上均为 **0 违规**。渐变及叠层背景上的对比度被 axe 归为需人工判断项（incomplete）；关键文字配色已另行计算对比度，作品示意中的浅色小字也已加深到可读标准。
+- **Lighthouse 13.9.1（本地预览，移动端）**：性能 **97** / 无障碍 **100** / 最佳实践 **100** / SEO **100**（FCP 1.6 s、LCP 1.6 s、TBT 170 ms、CLS 0.013）。线上 GitHub Pages 的得分会随网络与 CDN 条件略有浮动。
+
+## 部署
+
+仓库使用 GitHub Actions 官方 Pages 工作流（`.github/workflows/pages.yml`）：
+
+1. 推送到 `main`（或在 Actions 页面手动 `workflow_dispatch`）即触发部署；
+2. 工作流只打包公开静态文件到 `_site/`，再上传并部署到 GitHub Pages；
+3. 仓库 Settings → Pages → Source 应为 **GitHub Actions**；
+4. 自定义域名不需要 `CNAME`，默认地址即 <https://lantiosity.github.io/>。
+
+## 许可与素材
+
+- 字体：Noto Serif SC、Noto Sans SC、Space Grotesk、IBM Plex Mono、Instrument Serif，均按 SIL Open Font License 1.1 使用；许可原文见 `assets/fonts/licenses/`。
+- 页面代码、文案与个人素材归 lantiosity 所有；引用到的项目名称、截图与头像版权归各自作者所有，未随仓库授予额外许可。

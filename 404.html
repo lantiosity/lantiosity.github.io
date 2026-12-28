@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — 这一页还没被做出来 · lantiosity</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4f2fb">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <style>
+    @font-face { font-family: "Noto Serif SC"; src: url("/assets/fonts/noto-serif-sc-900.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Noto Sans SC"; src: url("/assets/fonts/noto-sans-sc.woff2") format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Space Grotesk"; src: url("/assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("/assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+
+    :root {
+      --sans: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --cn: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+      --script: "Instrument Serif", Georgia, serif;
+      --mono: "IBM Plex Mono", "Noto Sans SC", Consolas, monospace;
+      --ink: #16142d;
+      --ink-2: #3d3a5c;
+      --muted: #65627f;
+      --primary: #5a4cf2;
+      --primary-strong: #4938d6;
+      --line: rgba(22, 20, 45, 0.14);
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+      color: var(--ink);
+      background-color: #f4f2fb;
+      background-image:
+        radial-gradient(60% 65% at 82% 42%, rgba(112, 94, 255, 0.18), transparent 68%),
+        radial-gradient(46% 54% at 6% 12%, rgba(82, 164, 255, 0.14), transparent 70%);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(90, 76, 242, 0.32) 1px, transparent 1.3px);
+      background-size: 25px 25px;
+      -webkit-mask-image: radial-gradient(ellipse 68% 78% at 66% 46%, #000 6%, transparent 76%);
+      mask-image: radial-gradient(ellipse 68% 78% at 66% 46%, #000 6%, transparent 76%);
+      opacity: 0.36;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #4938d6; outline-offset: 4px; border-radius: 8px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 48px); }
+    header { padding-top: 28px; }
+    .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; box-shadow: 0 8px 20px -10px rgba(43, 29, 128, 0.55); }
+    .brand b { font-size: 1.14rem; font-weight: 700; letter-spacing: -0.025em; }
+    .brand span { font-family: var(--mono); font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+    .status { font-family: var(--mono); font-size: 0.63rem; font-weight: 500; letter-spacing: 0.1em; color: var(--muted); }
+    .status b { color: var(--primary-strong); }
+    main { flex: 1; display: flex; align-items: center; padding: clamp(38px, 6vw, 78px) 0 clamp(48px, 7vw, 88px); }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.78fr); align-items: center; gap: clamp(34px, 6vw, 80px); }
+    .kicker { display: flex; align-items: center; gap: 10px; margin: 0 0 22px; font-family: var(--mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.11em; color: var(--ink-2); }
+    .kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 4px rgba(90, 76, 242, 0.12); }
+    h1 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(2.65rem, 5.7vw, 5.1rem); line-height: 1.12; letter-spacing: -0.032em; }
+    h1 span { color: var(--primary-strong); }
+    .lead { max-width: 31em; margin: 22px 0 0; font-family: var(--cn); font-size: clamp(0.96rem, 1.2vw, 1.06rem); line-height: 1.92; color: var(--ink-2); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 13px 22px; border: 1px solid transparent; border-radius: 999px; font-family: var(--sans); font-size: 0.92rem; font-weight: 600; line-height: 1.2; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.25s ease; }
+    .btn--primary { color: #fff; background: linear-gradient(135deg, #5a4cf2, #4938d6); box-shadow: 0 14px 28px -12px rgba(73, 56, 214, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 20px 34px -14px rgba(73, 56, 214, 0.75); }
+    .btn--ghost { color: var(--ink); border-color: rgba(22, 20, 45, 0.28); }
+    .btn--ghost:hover { color: #f4f2fb; background: var(--ink); border-color: var(--ink); transform: translateY(-2px); }
+    .art { position: relative; padding: 20px 12px; }
+    .art::before { content: "L"; position: absolute; right: 4%; top: -30%; z-index: -1; font-family: var(--script); font-style: italic; font-size: clamp(18rem, 34vw, 31rem); line-height: 1; color: transparent; -webkit-text-stroke: 1.3px rgba(22, 20, 45, 0.16); transform: rotate(-7deg); }
+    .board { position: relative; max-width: 420px; margin-inline: auto; aspect-ratio: 470 / 520; overflow: hidden; border: 1px solid rgba(175, 159, 255, 0.28); border-radius: 24px; color: #f4f0ff; background-color: #171431; background-image: radial-gradient(90% 70% at 18% 4%, rgba(124, 101, 255, 0.36), transparent 60%), radial-gradient(80% 70% at 100% 96%, rgba(68, 143, 255, 0.22), transparent 62%), linear-gradient(160deg, #211b4b 0%, #14112d 52%, #171334 100%); box-shadow: 0 38px 70px -22px rgba(34, 22, 105, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16); transform: rotate(2deg); }
+    .board::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(166, 148, 255, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(166, 148, 255, 0.075) 1px, transparent 1px); background-size: 26px 24px; -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 28%, transparent 96%); mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 28%, transparent 96%); }
+    .board__top { position: absolute; inset: 22px 22px auto; display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 0.61rem; font-weight: 500; letter-spacing: 0.08em; color: #d5cbff; }
+    .board__top span:last-child { color: #ffd3df; }
+    .spark { position: absolute; left: 50%; top: 43%; width: 176px; height: 176px; translate: -50% -50%; filter: drop-shadow(0 0 26px rgba(139, 118, 255, 0.5)); }
+    .board__code { position: absolute; left: 0; right: 0; top: 43%; translate: 0 -50%; text-align: center; font-family: var(--sans); font-weight: 700; font-size: clamp(4.6rem, 9vw, 7.2rem); line-height: 1; letter-spacing: -0.06em; color: #fff; text-shadow: 0 12px 34px rgba(6, 4, 30, 0.5); }
+    .board__bottom { position: absolute; inset: auto 22px 22px; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(188, 172, 255, 0.2); font-family: var(--mono); font-size: 0.56rem; font-weight: 500; letter-spacing: 0.08em; color: #b9addf; }
+    .board__bottom b { color: #fff; font-weight: 500; }
+    .sticker { position: absolute; right: -4px; top: 1%; z-index: 2; padding: 9px 13px; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 11px; background: linear-gradient(135deg, #6f5cff, #4938d6); box-shadow: 4px 4px 0 #17142f, 0 18px 30px -12px rgba(42, 29, 123, 0.55); color: #fff; font-family: var(--script); font-size: 1.24rem; font-style: italic; line-height: 1.05; transform: rotate(6deg); }
+    .tagline { position: absolute; left: -6px; bottom: 2%; z-index: 2; padding: 8px 12px; border: 1px solid rgba(22, 20, 45, 0.12); border-radius: 10px; background: #fbfaff; color: var(--ink); box-shadow: 0 14px 28px -18px rgba(39, 27, 114, 0.4), 3px 3px 0 #c9c0ff; font-family: var(--mono); font-size: 0.58rem; font-weight: 500; letter-spacing: 0.04em; transform: rotate(-3deg); }
+    footer { padding: 0 0 28px; font-family: var(--mono); font-size: 0.61rem; font-weight: 500; letter-spacing: 0.04em; color: var(--muted); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .art { width: 100%; max-width: 420px; margin-inline: auto; }
+      main { align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .status { display: none; }
+      .brand span { display: none; }
+      .btn { flex: 1 1 auto; }
+      .art::before { display: none; }
+      .board { border-radius: 20px; }
+      .board__top { inset: 16px 16px auto; font-size: 0.54rem; }
+      .board__bottom { inset: auto 16px 16px; font-size: 0.5rem; }
+      .tagline { left: 2px; bottom: 1%; }
+      .sticker { right: 2px; top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="lantiosity，回到主页">
+        <img src="/assets/images/logo-mark.svg" width="36" height="36" alt="">
+        <b>lantiosity</b><span>/ workbench</span>
+      </a>
+      <span class="status"><b>ERROR 404</b> / PAGE NOT FOUND</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="kicker"><i aria-hidden="true"></i>LOST IN THE CIRCUIT</p>
+        <h1>这一页，<br>还没被<span>做出来</span>。</h1>
+        <p class="lead">链接可能已经移动，或者它本来就不存在。回到主页，看看那些已经能运行的东西。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/">回到主页 <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="https://github.com/lantiosity" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </div>
+      </div>
+
+      <div class="art" aria-hidden="true">
+        <div class="board">
+          <div class="board__top"><span>L-01 / WORKBENCH</span><span>NO SIGNAL</span></div>
+          <svg class="spark" viewBox="0 0 120 120" focusable="false">
+            <defs><linearGradient id="spark-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7b8ff"/><stop offset="0.52" stop-color="#8b76ff"/><stop offset="1" stop-color="#5ab7ff"/></linearGradient></defs>
+            <path d="M60 0c5 32 23 55 60 60-37 5-55 28-60 60-5-32-23-55-60-60 37-5 55-28 60-60Z" fill="url(#spark-g)" opacity="0.92"/>
+          </svg>
+          <div class="board__code">404</div>
+          <div class="board__bottom"><span>FAULT · PAGE_NOT_FOUND</span><b>REV. 2026.12</b></div>
+        </div>
+        <span class="sticker">oops!</span>
+        <span class="tagline">SIGNAL LOST · TRY AGAIN</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© 2026 lantiosity</span>
+      <span>把想法，做成能运行的东西。</span>
+    </div>
+  </footer>
+</body>
+</html>

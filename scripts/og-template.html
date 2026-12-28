@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>lantiosity — Open Graph card</title>
+  <style>
+    @font-face { font-family: "Noto Serif SC"; src: url("../assets/fonts/noto-serif-sc-900.woff2") format("woff2"); font-weight: 700 900; font-style: normal; }
+    @font-face { font-family: "Noto Sans SC"; src: url("../assets/fonts/noto-sans-sc.woff2") format("woff2"); font-weight: 300 800; font-style: normal; }
+    @font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 400 700; font-style: normal; }
+    @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("../assets/fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 400 600; font-style: normal; }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      color: #f7f4ff;
+      background: #0d0b1e;
+    }
+    .og {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      padding: 44px 64px 46px;
+      background:
+        radial-gradient(58% 85% at 5% 8%, rgba(100, 80, 255, 0.42), transparent 62%),
+        radial-gradient(50% 76% at 99% 35%, rgba(76, 150, 255, 0.26), transparent 64%),
+        linear-gradient(160deg, #15112e 0%, #0c0a1e 58%, #100d28 100%);
+    }
+    .og::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(180, 163, 255, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(180, 163, 255, 0.065) 1px, transparent 1px);
+      background-size: 52px 52px;
+      -webkit-mask-image: radial-gradient(ellipse 82% 82% at 70% 32%, #000, transparent 82%);
+      mask-image: radial-gradient(ellipse 82% 82% at 70% 32%, #000, transparent 82%);
+    }
+    .og__watermark {
+      position: absolute;
+      right: 230px;
+      top: -155px;
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 560px;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(202, 188, 255, 0.14);
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+    header, main { position: relative; z-index: 1; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15); }
+    .brand span { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; }
+    .brand em { font-family: "IBM Plex Mono", monospace; font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: 0.06em; color: #b1a2df; margin-left: 4px; }
+    .tag {
+      padding: 8px 14px;
+      border: 1px solid rgba(199, 184, 255, 0.3);
+      border-radius: 999px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      color: #c8bbea;
+    }
+    main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      height: 494px;
+      padding-top: 4px;
+    }
+    .copy { width: 720px; flex: none; }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: #c5b8e9;
+    }
+    .kicker i { width: 7px; height: 7px; border-radius: 50%; background: #9e8bff; box-shadow: 0 0 0 4px rgba(143, 125, 255, 0.16); }
+    h1 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-weight: 900;
+      font-size: 91px;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: #fbf9ff;
+    }
+    h1 span { display: block; }
+    .accent { position: relative; display: inline-block; width: max-content; z-index: 0; }
+    .accent::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -0.03em;
+      right: -0.03em;
+      bottom: 0.08em;
+      height: 0.25em;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #826dff 0%, #5eacff 100%);
+      transform: rotate(-1.2deg);
+    }
+    .dot { display: inline; color: #a491ff; }
+    .foot { display: flex; align-items: center; gap: 18px; margin-top: 23px; }
+    .url {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #f3eeff;
+      color: #17142f;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      box-shadow: 0 14px 28px -12px rgba(2, 1, 20, 0.55);
+    }
+    .sub { font-family: "Noto Sans SC", sans-serif; font-size: 17px; line-height: 1.7; color: #cabfe6; letter-spacing: 0.015em; }
+    .portrait { position: relative; width: 330px; height: 420px; flex: none; margin-right: 10px; }
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      translate: -50% -50%;
+      pointer-events: none;
+    }
+    .orbit--1 { width: 304px; height: 304px; border: 1px dashed rgba(206, 192, 255, 0.34); animation: spin 26s linear infinite; }
+    .orbit--2 { width: 250px; height: 250px; border: 1px solid rgba(206, 192, 255, 0.25); }
+    .orbit--1::before, .orbit--1::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .orbit--1::before { left: 28px; top: 42px; background: #aa99ff; box-shadow: 0 0 18px rgba(170, 153, 255, 0.9); }
+    .orbit--1::after { right: 20px; bottom: 62px; background: #6ab8ff; box-shadow: 0 0 18px rgba(106, 184, 255, 0.9); }
+    .ring {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 224px;
+      height: 224px;
+      padding: 7px;
+      border-radius: 50%;
+      translate: -50% -50%;
+      background: linear-gradient(135deg, #b29dff 0%, #7a66ff 46%, #54a8ff 100%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 30px 60px -22px rgba(2, 1, 20, 0.9), 0 0 70px rgba(121, 101, 255, 0.4);
+    }
+    .ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; display: block; }
+    .sticker {
+      position: absolute;
+      right: -3px;
+      top: 66px;
+      padding: 10px 15px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 13px;
+      background: linear-gradient(135deg, #7964ff 0%, #4a39d8 100%);
+      box-shadow: 4px 4px 0 #17142f, 0 20px 34px -12px rgba(2, 1, 20, 0.7);
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-size: 25px;
+      line-height: 1.02;
+      color: #fff;
+      transform: rotate(7deg);
+    }
+    .idtag {
+      position: absolute;
+      left: 50%;
+      bottom: 41px;
+      translate: -50% 0;
+      padding: 7px 16px;
+      border: 1px solid rgba(190, 173, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(16, 13, 42, 0.72);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #ded4fa;
+      white-space: nowrap;
+    }
+    .star { position: absolute; left: -4px; top: 80px; width: 42px; height: 42px; filter: drop-shadow(0 0 18px rgba(139, 118, 255, 0.55)); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="og__watermark" aria-hidden="true">L</div>
+    <header>
+      <div class="brand">
+        <img src="../assets/images/logo-mark.svg" alt="">
+        <span>lantiosity <em>/ WORKBENCH</em></span>
+      </div>
+      <div class="tag">PORTFOLIO · 2026</div>
+    </header>
+
+    <main>
+      <div class="copy">
+        <p class="kicker"><i></i>HARDWARE × SOFTWARE × TOOLING</p>
+        <h1>
+          <span>把想法，</span>
+          <span><span class="accent">做成能运行</span>的</span>
+          <span>东西<span class="dot">。</span></span>
+        </h1>
+        <div class="foot">
+          <span class="url">lantiosity.github.io</span>
+          <span class="sub">在电路板与代码之间，<br>做能用的东西。</span>
+        </div>
+      </div>
+
+      <div class="portrait" aria-hidden="true">
+        <div class="orbit orbit--1"></div>
+        <div class="orbit orbit--2"></div>
+        <svg class="star" viewBox="0 0 120 120"><path d="M60 0c5 32 23 55 60 60-37 5-55 28-60 60-5-32-23-55-60-60 37-5 55-28 60-60Z" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c5b8ff"/><stop offset="1" stop-color="#6ab8ff"/></linearGradient></defs></svg>
+        <div class="ring"><img src="../assets/images/avatar.webp" alt=""></div>
+        <div class="sticker">hello,<br>world!</div>
+        <div class="idtag">U0 · HUMAN / LANTIOSITY</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
