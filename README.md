@@ -67,7 +67,7 @@ python -m http.server 4173 --bind 127.0.0.1
 
 ## LanStock 产品主页（子站点）
 
-原 `LanStock-Homepage` 仓库中开发的产品主页已迁入本仓库的 [`LanStock/`](LanStock/) 目录，对外地址统一为 **<https://lantiosity.github.io/LanStock/>**。旧地址 `/LanStock-Homepage/` 不再保留或跳转。
+LanStock 产品主页由本仓库的 [`LanStock/`](LanStock/) 目录维护，对外地址为 **<https://lantiosity.github.io/LanStock/>**，随个人主页一同构建与发布。
 
 - **源码与说明**：[LanStock/README.md](LanStock/README.md)
 - **技术栈**：Vite 8 + TypeScript 7 + 自托管字体，使用真实的 LanStock 0.1.1 产品截图，支持响应式、键盘操作与 `prefers-reduced-motion`
@@ -148,7 +148,7 @@ python -m http.server 4173 --bind 127.0.0.1
 3. 仓库 Settings → Pages → Source 应为 **GitHub Actions**；
 4. 自定义域名不需要 `CNAME`，默认地址即 <https://lantiosity.github.io/>。
 
-原独立仓库 `lantiosity/LanStock-Homepage` 仅作为历史备份保留且已停用 Pages，后续开发与发布均以本仓库为准；`LanStock` 仓库名继续预留给 LanStock 正式发布的软件。
+LanStock 子站点与个人主页共用同一 Pages 发布流程；`LanStock` 仓库名预留给 LanStock 正式发布的软件，不用于主页展示。
 
 ## 许可与素材
 

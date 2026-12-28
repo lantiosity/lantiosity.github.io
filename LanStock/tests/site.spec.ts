@@ -83,7 +83,9 @@ test.describe('LanStock 主页：内容与基础体验', () => {
       'https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock'
     );
     expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/lantiosity.github.io/issues');
-    expect(linkReport.githubLinks.some((href) => href.includes('github.com/lantiosity/LanStock-Homepage'))).toBe(false);
+    expect(
+      linkReport.githubLinks.every((href) => href.startsWith('https://github.com/lantiosity/lantiosity.github.io'))
+    ).toBe(true);
     expect(linkReport.canonical).toBe('https://lantiosity.github.io/LanStock/');
     expect(linkReport.ogImage).toBe('https://lantiosity.github.io/LanStock/og-image.png');
 

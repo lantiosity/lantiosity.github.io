@@ -9,7 +9,7 @@
 - **上级仓库**：<https://github.com/lantiosity/lantiosity.github.io>
 - **问题反馈**：<https://github.com/lantiosity/lantiosity.github.io/issues>
 
-> **仓库说明**：独立的 `LanStock-Homepage` 仓库保留作历史备份，Pages 已停用；后续请直接修改本仓库的 `LanStock/` 目录，由根仓库 `.github/workflows/pages.yml` 统一构建并发布到 `https://lantiosity.github.io/LanStock/`。`LanStock` 仓库名仍预留给 LanStock 正式发布的软件。
+> **仓库说明**：LanStock 产品主页由根仓库 `lantiosity.github.io` 的 `LanStock/` 目录维护，并由根仓库 `.github/workflows/pages.yml` 统一构建发布到 `https://lantiosity.github.io/LanStock/`。`LanStock` 仓库名预留给 LanStock 正式发布的软件，不用于主页展示。
 
 > LanStock 软件本身目前仍是私有仓库项目，源码与安装包尚未对公众开放。本目录只包含公开产品主页；主页的“开始使用”区已如实说明这一点，没有放置无法访问的下载按钮。
 
