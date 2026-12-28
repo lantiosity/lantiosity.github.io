@@ -115,6 +115,23 @@ function renderIcons(root: HTMLElement | Document = document): void {
 
 renderIcons();
 
+/* Pointer clicks must not leave a focus outline behind; keyboard input
+   restores the visible :focus-visible ring for navigation. */
+const inputRoot = document.documentElement;
+const markPointerInput = (): void => {
+  inputRoot.dataset.input = 'pointer';
+};
+document.addEventListener('pointerdown', markPointerInput, { capture: true, passive: true });
+document.addEventListener('mousedown', markPointerInput, { capture: true, passive: true });
+document.addEventListener('touchstart', markPointerInput, { capture: true, passive: true });
+document.addEventListener(
+  'keydown',
+  () => {
+    inputRoot.dataset.input = 'keyboard';
+  },
+  true
+);
+
 /* -------------------------------------------------------------------------- */
 /* Toast                                                                      */
 /* -------------------------------------------------------------------------- */

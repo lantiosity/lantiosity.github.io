@@ -86,6 +86,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -198,6 +199,14 @@ kbd {
 .final :focus-visible,
 .site-footer :focus-visible {
   outline-color: var(--amber-bright);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+html[data-input="pointer"] :focus-visible {
+  outline: none !important;
 }
 
 .svg-sprite {

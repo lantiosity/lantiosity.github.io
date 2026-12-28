@@ -37,6 +37,7 @@
 - **真实素材**：界面截图来自 LanStock 0.1.1 实际运行界面，统一转为 WebP 并提供 720w / 480w 响应式小图；品牌图标来自产品本身。
 - **自托管字体**：全部字体随站点打包，不请求第三方 CDN。中文标题字体通过 `scripts/subset-font.py` 裁剪为页面所需字符，约 200 KB。
 - **可访问性**：语义化结构、跳至主内容链接、可见焦点、标签页完整键盘操作、`aria-*` 状态同步、`prefers-reduced-motion` 适配；11 组 axe 扫描全部通过。
+- **点击反馈**：鼠标与触屏点击不保留 focus outline，并关闭系统 tap highlight；键盘操作仍保留可见焦点环。
 - **SEO 与分享**：中文元数据、canonical、Open Graph / Twitter 卡片、JSON-LD、`sitemap.xml`、`robots.txt` 与 `site.webmanifest`；社交分享图由 `scripts/generate-og.mjs` 生成（1200×630）。
 - **响应式**：为 320 / 390 / 768 / 1024 / 1440 px 等视口设计，移动端提供全屏下拉导航、单列卡片与触控友好的标签切换。
 

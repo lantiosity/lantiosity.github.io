@@ -112,6 +112,7 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html {
@@ -196,6 +197,14 @@ strong, b {
 .contact :focus-visible,
 .site-footer :focus-visible {
   outline-color: #d7ceff;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+html[data-input="pointer"] :focus-visible {
+  outline: none !important;
 }
 
 [hidden] {

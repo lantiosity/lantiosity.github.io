@@ -5,6 +5,18 @@
   var root = document.documentElement;
   var body = document.body;
 
+  /* Pointer clicks must not leave a focus outline behind; keyboard input
+     restores the visible :focus-visible ring for navigation. */
+  function markPointerInput() {
+    root.setAttribute('data-input', 'pointer');
+  }
+  document.addEventListener('pointerdown', markPointerInput, { capture: true, passive: true });
+  document.addEventListener('mousedown', markPointerInput, { capture: true, passive: true });
+  document.addEventListener('touchstart', markPointerInput, { capture: true, passive: true });
+  document.addEventListener('keydown', function () {
+    root.setAttribute('data-input', 'keyboard');
+  }, true);
+
   /* ---------------------------------------------------------------------
      Theme: light by default, optional dark theme remembered per browser.
      --------------------------------------------------------------------- */

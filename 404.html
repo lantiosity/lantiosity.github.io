@@ -27,7 +27,7 @@
       --primary-strong: #4938d6;
       --line: rgba(22, 20, 45, 0.14);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     body {
       margin: 0;
@@ -58,6 +58,8 @@
     }
     a { color: inherit; text-decoration: none; }
     a:focus-visible { outline: 3px solid #4938d6; outline-offset: 4px; border-radius: 8px; }
+    :focus:not(:focus-visible) { outline: none; }
+    html[data-input="pointer"] :focus-visible { outline: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
     .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 48px); }
     header { padding-top: 28px; }
@@ -118,7 +120,7 @@
 <body>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="/" aria-label="lantiosity，回到主页">
+      <a class="brand" href="/" aria-label="lantiosity / workbench，回到主页">
         <b>lantiosity</b><span>/ workbench</span>
       </a>
       <span class="status"><b>ERROR 404</b> / PAGE NOT FOUND</span>
@@ -159,5 +161,15 @@
       <span>把想法，做成能运行的东西。</span>
     </div>
   </footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      function markPointer() { root.setAttribute('data-input', 'pointer'); }
+      document.addEventListener('pointerdown', markPointer, { capture: true, passive: true });
+      document.addEventListener('mousedown', markPointer, { capture: true, passive: true });
+      document.addEventListener('touchstart', markPointer, { capture: true, passive: true });
+      document.addEventListener('keydown', function () { root.setAttribute('data-input', 'keyboard'); }, true);
+    })();
+  </script>
 </body>
 </html>
