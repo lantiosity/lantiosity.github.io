@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>珞珈课寻 — 武汉大学全校课表检索桌面版 · lantiosity</title>
+  <meta name="description" content="珞珈课寻（WHU CourseSeek）：武汉大学全校课表检索 Windows 便携桌面版。双击运行、免安装，课表数据库在磁盘上始终加密，覆盖 2021–2026 学年，支持自动更新。">
+  <meta name="author" content="lantiosity">
+  <meta name="theme-color" content="#f3f1fa">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://lantiosity.github.io/WHUCourseSeek/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="lantiosity / projects">
+  <meta property="og:title" content="珞珈课寻 — 武汉大学全校课表检索桌面版">
+  <meta property="og:description" content="免安装的 Windows 课表检索桌面版：课表数据库加密落盘，首次登录后自动初始化，支持自动更新与 SHA-256 校验。">
+  <meta property="og:url" content="https://lantiosity.github.io/WHUCourseSeek/">
+  <meta property="og:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="珞珈课寻 — 武汉大学全校课表检索桌面版">
+  <meta name="twitter:description" content="Windows 便携免安装、课表数据库加密落盘、自动更新并校验 SHA-256。">
+  <meta name="twitter:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/product-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/product-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+<body class="project-page page-seek">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="lantiosity / projects，返回个人主页">
+        <span class="brand__name">lantiosity</span><span class="brand__sub">/ projects</span>
+      </a>
+      <nav class="topbar__nav" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#start">开始使用</a>
+        <a href="#details">项目信息</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> 返回主页</a>
+        <a class="topbar__ext" href="https://github.com/lantiosity/WHUCourseSeek-app" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__no">PROJECT 02</span><span class="kicker__slash">/</span>桌面应用</p>
+          <div class="badge-row">
+            <span class="badge badge--release"><i aria-hidden="true"></i><span data-release-project="whucourseseek" data-release="stable-version">v1.1.4</span><span data-release-project="whucourseseek" data-release="stable-label" data-release-label="稳定版已发布">稳定版已发布</span></span>
+            <span class="badge">Windows 10 / 11 · x64</span>
+            <span class="badge">便携免安装</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">珞珈课寻</h1>
+          <p class="hero__script">WHU CourseSeek</p>
+          <p class="hero__tagline">全校课表，装进一个便携窗口。</p>
+          <p class="hero__lead">面向武汉大学的课表检索桌面版：双击运行、无需安装，课表数据库在磁盘上始终以密文保存，启动时才在内存中解密。查完课表，关掉窗口，仅此而已。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/lantiosity/WHUCourseSeek-app/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="whucourseseek" data-release="stable-link">下载最新版 <span aria-hidden="true">↓</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="btn btn--ghost" href="https://github.com/lantiosity/WHUCourseSeek-app" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+          </div>
+          <ul class="facts">
+            <li><span>平台</span><strong>Windows x86_64</strong></li>
+            <li><span>形态</span><strong>单文件便携版</strong></li>
+            <li><span>数据</span><strong>2021–2026 学年</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="mock mock--seek" role="img" aria-label="珞珈课寻界面示意：左侧为课程检索结果，右侧为一周课表网格，顶部显示 2026–2027 学年第 1 学期与加密状态。">
+            <div class="seek-window" aria-hidden="true">
+              <div class="seek-top">
+                <div class="seek-logo">珞</div>
+                <div class="seek-title">珞珈课寻<small>WHU COURSESEEK</small></div>
+                <span class="seek-term">2026–2027 · 第 1 学期</span>
+              </div>
+              <div class="seek-search">
+                <span>输入课程名、教师或学院…</span>
+                <kbd>Ctrl K</kbd>
+              </div>
+              <div class="seek-body">
+                <div class="seek-results">
+                  <span class="seek-label">检索结果 · 12 门相关课程</span>
+                  <div class="seek-row is-active"><strong>信号与系统</strong><span>电子信息学院 · 周一 3–4 节</span></div>
+                  <div class="seek-row"><strong>电路理论基础</strong><span>电气与自动化学院 · 周二 1–2 节</span></div>
+                  <div class="seek-row"><strong>大学物理</strong><span>物理科学与技术学院 · 周三 5–6 节</span></div>
+                </div>
+                <div class="seek-plan">
+                  <div class="seek-days"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span></div>
+                  <div class="seek-grid">
+                    <i class="seek-block seek-block--1">信号</i>
+                    <i class="seek-block seek-block--2">电路</i>
+                    <i class="seek-block seek-block--3">物理</i>
+                    <i class="seek-block seek-block--4">实验</i>
+                    <i class="seek-block seek-block--5">讲座</i>
+                  </div>
+                </div>
+              </div>
+              <div class="seek-foot"><span><i></i>课表数据库已加密</span><span>界面示意</span></div>
+            </div>
+            <p class="visual-caption">界面示意 · 实际界面以最新版本为准</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">01</span><span class="kicker__slash">/</span>WHAT IT DOES</p>
+          <h2 class="section-title" id="features-title">课表要好查，<br>更要收得干净。</h2>
+          <p class="section-desc">它不是把课表导出来再翻表格：从首次登录、加密落盘到后续更新，整个过程都围绕「用完即走、数据少留」来设计。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__no">01 / SEARCH</span>
+            <h3>全校课表，一个窗口检索</h3>
+            <p>面向武汉大学的全校课表检索工具。无需启动浏览器、Python 或本地服务器，打开原生窗口即可查课。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">02 / ENCRYPTED DB</span>
+            <h3>磁盘上始终是密文</h3>
+            <p>课表数据库以加密文件保存，程序启动时才在内存中解密，<strong>明文不落盘</strong>。退出应用，磁盘上不留明文副本。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">03 / PRIVATE LOGIN</span>
+            <h3>登录过程不被打扰</h3>
+            <p>首次启动内嵌的是学校官方统一身份认证页。程序不注入脚本、不读取页面内容；浏览器内核以无痕模式运行，登录成功后主动清除浏览数据。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">04 / ONE-TIME SETUP</span>
+            <h3>首次登录，之后直开</h3>
+            <p>初始化完成后只在本机生成与设备绑定的配置文件，之后启动不再询问登录。若自动初始化未完成，可向维护者获取当日有效的恢复代码。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">05 / AUTO UPDATE</span>
+            <h3>静默检查，校验后更新</h3>
+            <p>界面就绪 8 秒后静默检查更新，之后每 24 小时复查一次，右上角也有「检查更新」按钮。更新包先校验大小与 SHA-256，通过后才会应用。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">06 / SINGLE FILE</span>
+            <h3>无需安装，也不带依赖</h3>
+            <p>Windows x64 单文件静态链接，不需要任何 DLL，也不依赖 .NET 或 Python。下载压缩包、解压、双击，就能开始使用。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">02</span><span class="kicker__slash">/</span>QUICK START</p>
+          <h2 class="section-title" id="start-title">下载，解压，双击运行。</h2>
+          <p class="section-desc">仅支持 Windows x86_64（Windows 10 / 11 64 位）。下载入口与版本号会自动跟随 GitHub 最新稳定 Release。</p>
+        </header>
+
+        <div class="start-grid">
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">01</span>
+              <div>
+                <h3>下载最新的便携压缩包</h3>
+                <p>前往 <a href="https://github.com/lantiosity/WHUCourseSeek-app/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="whucourseseek" data-release="stable-link">GitHub Releases</a> 下载 Windows x64 版本；也可以在仓库中直接下载 <code class="inline-code">珞珈课寻.exe</code> 和 <code class="inline-code">data/kebiao.db.enc</code>，保持 <code class="inline-code">data</code> 目录结构。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">02</span>
+              <div>
+                <h3>解压到任意目录并运行</h3>
+                <p>双击 <code class="inline-code">珞珈课寻.exe</code>。无需安装、无需额外运行库，也无需启动本地服务；整个工具就是一个原生窗口。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">03</span>
+              <div>
+                <h3>首次启动，登录并初始化</h3>
+                <p>首次运行会打开学校官方统一身份认证页，支持账号密码、动态码或智慧珞珈扫码。登录成功后自动生成本机配置，之后启动不再登录。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">04</span>
+              <div>
+                <h3>之后照常查课，静默保持更新</h3>
+                <p>界面就绪后会自动检查新版本与数据更新，下载完成并通过 SHA-256 校验后应用；数据范围目前覆盖 2021–2022 第 1 学期至 2026–2027 第 1 学期。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="download-card">
+              <span class="eyebrow">LATEST RELEASE</span>
+              <h3>Windows x64 便携版</h3>
+              <p>当前稳定版 <strong data-release-project="whucourseseek" data-release="stable-version">v1.1.4</strong>。版本号、发布时间与下载地址会自动跟踪 GitHub Releases，无需手动改这个页面。</p>
+              <div class="action-row">
+                <a class="btn btn--primary" href="https://github.com/lantiosity/WHUCourseSeek-app/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="whucourseseek" data-release="stable-link">下载最新版 <span aria-hidden="true">↓</span><span class="sr-only">（在新标签页打开）</span></a>
+                <a class="btn btn--ghost" href="https://github.com/lantiosity/WHUCourseSeek-app" target="_blank" rel="noopener noreferrer">查看仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+              </div>
+              <p class="small-note">下载后建议核对 Release 页面提供的 SHA-256 校验值。</p>
+            </div>
+            <div class="note">
+              <strong>首次初始化未完成？</strong>
+              <p>如果因网络等原因未能自动初始化，程序会弹出输入框。向维护者索取当天的恢复代码并粘贴即可；恢复代码当天有效。</p>
+            </div>
+            <div class="note note--info">
+              <strong>数据与版权</strong>
+              <p>本项目仅用于个人学习与技术研究，与武汉大学官方无关；课表数据版权归学校所有，请勿用于商业用途或大规模爬取，并遵守学校相关管理规定。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">03</span><span class="kicker__slash">/</span>PROJECT FILE</p>
+          <h2 class="section-title" id="details-title">项目信息与入口。</h2>
+          <p class="section-desc">这个仓库只发布可运行程序与加密数据，不包含源码；问题反馈与数据更新通过 GitHub Issue 或邮件联系。</p>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="eyebrow">LINKS</span>
+            <ul class="link-list">
+              <li><a href="https://github.com/lantiosity/WHUCourseSeek-app" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/WHUCourseSeek-app/releases" target="_blank" rel="noopener noreferrer" data-release-project="whucourseseek" data-release="stable-link">Release 下载 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/WHUCourseSeek-app/issues" target="_blank" rel="noopener noreferrer">问题反馈 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:ytisoitnal@outlook.com">联系维护者 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/">返回个人主页 <span aria-hidden="true">←</span></a></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">DETAILS</span>
+            <dl class="kv">
+              <div><dt>平台</dt><dd>Windows 10 / 11 · x86_64</dd></div>
+              <div><dt>形态</dt><dd>单文件便携版，免安装</dd></div>
+              <div><dt>数据</dt><dd>2021–2026 学年，随 Release 更新</dd></div>
+              <div><dt>源码</dt><dd>仓库仅发布程序与加密数据，不含源码</dd></div>
+              <div><dt>许可</dt><dd>未声明开源许可；保留所有权利</dd></div>
+            </dl>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">RELEASE TRACKING</span>
+            <p>页面显示的稳定版为 <strong data-release-project="whucourseseek" data-release="stable-version">v1.1.4</strong>。每次 GitHub Release 更新后，构建工作流会拉取最新版本并自动同步版本号与下载链接。</p>
+            <div class="release-links">
+              <a href="https://github.com/lantiosity/WHUCourseSeek-app/releases" target="_blank" rel="noopener noreferrer">全部 Release <span aria-hidden="true">↗</span></a>
+              <a href="/LanStock/">看看 LanStock <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section more" aria-labelledby="more-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">MORE <span class="kicker__slash">/</span> 其他项目</p>
+          <h2 class="section-title" id="more-title">继续逛逛其他作品。</h2>
+          <a class="text-link more__link" href="/#work">在主页查看全部 <span aria-hidden="true">↗</span></a>
+        </header>
+        <nav class="more-grid" aria-label="其他项目产品页">
+          <a class="more-card" href="../LanStock/"><span class="more-card__top"><span>01 / 产品</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>LanStock</strong><small>本地优先的电子元器件库存软件</small></span></a>
+          <a class="more-card" href="../IP6557/"><span class="more-card__top"><span>03 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>IP6557 快充监测模块</strong><small>STM32 桌充监测固件</small></span></a>
+          <a class="more-card" href="../WireLink/"><span class="more-card__top"><span>04 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>WireLink</strong><small>ESP32-S3 远程烧录器</small></span></a>
+          <a class="more-card" href="../dsh-token-fee/"><span class="more-card__top"><span>05 / 工具</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>dsh-token-fee</strong><small>DeepSeek Harness 实时花费</small></span></a>
+          <a class="more-card" href="../AStockHelper/"><span class="more-card__top"><span>06 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>AStockHelper</strong><small>A 股实时行情桌面小组件</small></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="/" aria-label="lantiosity / workbench，返回个人主页"><span class="brand__name">lantiosity</span><span class="brand__sub">/ workbench</span></a>
+        <p class="footer__tag">把想法，做成能运行的东西。</p>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a class="footer__home" href="/"><span aria-hidden="true">←</span> 返回个人主页</a>
+          <a href="/#work">全部作品</a>
+          <a href="https://github.com/lantiosity/WHUCourseSeek-app" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 lantiosity</span>
+        <span>本页为「珞珈课寻」产品页</span>
+        <a href="/">返回主页 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/release-tracker.js" defer></script>
+  <script src="../assets/js/product.js" defer></script>
+</body>
+</html>

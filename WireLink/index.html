@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WireLink 远程烧录器 — ESP32-S3 × CMSIS-DAP × Windows 上位机 · lantiosity</title>
+  <meta name="description" content="WireLink 远程烧录器：ESP32-S3 固件与 Windows 上位机组成的远程烧录工作台，支持 CMSIS-DAP、SWD、USB、Wi-Fi、BLE、目标串口、离线烧录与 OTA。">
+  <meta name="author" content="lantiosity">
+  <meta name="theme-color" content="#f3f1fa">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://lantiosity.github.io/WireLink/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="lantiosity / projects">
+  <meta property="og:title" content="WireLink 远程烧录器 — 把调试器放到链路另一端">
+  <meta property="og:description" content="ESP32-S3 固件与 Windows 上位机组成的远程烧录工作台，支持 CMSIS-DAP、USB、Wi-Fi、BLE 与离线烧录。">
+  <meta property="og:url" content="https://lantiosity.github.io/WireLink/">
+  <meta property="og:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WireLink 远程烧录器 — ESP32-S3 固件与 Windows 上位机">
+  <meta name="twitter:description" content="CMSIS-DAP、USB、Wi-Fi、BLE 与目标串口，一套远程烧录工作台。">
+  <meta name="twitter:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/product-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/product-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+<body class="project-page page-wire">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="lantiosity / projects，返回个人主页">
+        <span class="brand__name">lantiosity</span><span class="brand__sub">/ projects</span>
+      </a>
+      <nav class="topbar__nav" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#start">开始使用</a>
+        <a href="#details">项目信息</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> 返回主页</a>
+        <a class="topbar__ext" href="https://github.com/lantiosity/Remote-Programmer-Host" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__no">PROJECT 04</span><span class="kicker__slash">/</span>硬件 · 固件 · 上位机</p>
+          <div class="badge-row">
+            <span class="badge badge--release"><i aria-hidden="true"></i><span data-release-project="wirelink-host" data-release="stable-version">暂无 Release</span><span data-release-project="wirelink-host" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span></span>
+            <span class="badge">ESP32-S3 N16R8</span>
+            <span class="badge">Windows x64</span>
+            <span class="badge">2 个仓库</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">WireLink<br>远程烧录器</h1>
+          <p class="hero__script">Remote Programmer</p>
+          <p class="hero__tagline">把调试器，放到链路另一端。</p>
+          <p class="hero__lead">由 ESP32-S3 固件与 Windows 上位机组成：通过 CMSIS-DAP、SWD、USB、Wi-Fi 与 BLE 连接目标板，在浏览器式工作台里完成固件烧录、串口监视、配网、离线烧录与 OTA。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/lantiosity/Remote-Programmer-Host" target="_blank" rel="noopener noreferrer">Windows 上位机 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="btn btn--ghost" href="https://github.com/lantiosity/Remote-Programmer-Firmware" target="_blank" rel="noopener noreferrer">固件仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+          </div>
+          <div class="boundary">
+            <span class="boundary__tag">使用边界</span>
+            <p>上位机与固件分别在两个仓库维护，均可从源码构建。真实 BLE 配对、收发与 OTA 回滚等流程仍在实板验收中，硬件测试也不会自动执行；发布状态与下载入口以两个仓库的 Releases 和最新说明为准。</p>
+          </div>
+          <ul class="facts">
+            <li><span>上位机</span><strong>C# · .NET 8 · WinForms + WebView2</strong></li>
+            <li><span>固件</span><strong>ESP32-S3 · ESP-IDF 6.1</strong></li>
+            <li><span>链路</span><strong>USB · Wi-Fi · BLE</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="mock mock--wire" role="img" aria-label="WireLink 架构示意：Windows 上位机通过 USB、Wi-Fi 或 BLE 连接 ESP32-S3 固件，再由 CMSIS-DAP 以 SWD 连接目标板。">
+            <div class="wire-top" aria-hidden="true"><span>WIRELINK / REMOTE PROGRAMMER</span><span>HOST + DEVICE</span></div>
+            <div class="wire-stage" aria-hidden="true">
+              <div class="wire-host">
+                <span class="wire-kicker">HOST · WINDOWS x64</span>
+                <div class="wire-window">
+                  <span class="wire-dots"><i></i><i></i><i></i></span>
+                  <b>WireLink.exe</b>
+                  <span class="wire-bar"><i></i><i></i><i></i></span>
+                  <span class="wire-bar wire-bar--short"><i></i></span>
+                </div>
+                <strong>WinForms + WebView2</strong>
+              </div>
+              <div class="wire-beam">
+                <span>USB</span><span>Wi-Fi</span><span>BLE</span>
+                <svg viewBox="0 0 150 68" aria-hidden="true" focusable="false">
+                  <path d="M5 50C34 6 108 4 144 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 8"/>
+                  <circle cx="38" cy="28" r="3.6" fill="currentColor"/>
+                  <circle cx="80" cy="14" r="3.6" fill="currentColor"/>
+                  <circle cx="119" cy="25" r="3.6" fill="currentColor"/>
+                </svg>
+              </div>
+              <div class="wire-device">
+                <span class="wire-kicker">DEVICE · ESP32-S3</span>
+                <div class="wire-chip">
+                  <div class="wire-die"><strong>ESP32</strong><span>S3</span></div>
+                </div>
+                <span class="wire-swd">SWD · UART · OTA → 目标板</span>
+              </div>
+            </div>
+            <div class="wire-steps" aria-hidden="true">
+              <span><i></i>选择探针</span>
+              <span><i></i>连接目标</span>
+              <span><i></i>烧录 / 调试</span>
+            </div>
+            <p class="visual-caption">架构示意 · 上位机与固件分仓维护</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">01</span><span class="kicker__slash">/</span>WHAT IT DOES</p>
+          <h2 class="section-title" id="features-title">一端接电脑，<br>一端接目标板。</h2>
+          <p class="section-desc">上位机负责工作台与目标交互，ESP32-S3 固件负责探针、链路与设备端面板。两者独立维护，但按同一套协议协同工作。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__no">01 / CMSIS-DAP</span>
+            <h3>把探针做进固件里</h3>
+            <p>ESP32-S3 固件实现 CMSIS-DAP 与 SWD 探针，默认将 SWCLK / SWDIO / nRESET 映射到 GPIO4 / GPIO5 / GPIO6，同时提供目标 UART 桥。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">02 / MULTI-LINK</span>
+            <h3>USB、Wi-Fi、BLE 都通</h3>
+            <p>上位机支持 USB、Wi‑Fi、BLE 探针与目标串口。USB 与 BLE 配网走同一套协议；Wi-Fi / BLE 升级需在设备上长按 BOOT 约 2 秒打开授权窗口。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">03 / WORKBENCH</span>
+            <h3>浏览器式烧录工作台</h3>
+            <p>Windows 上位机基于 C# / .NET 8 WinForms + WebView2，支持探针序列号选择、芯片选择、固件升级、DFP 设备包管理与蓝牙配网。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">04 / OFFLINE</span>
+            <h3>离线烧录，不依赖电脑</h3>
+            <p>固件内置本地面板与离线烧录：面向 STM32H743VI（2 MiB），可从上位机保存 BIN 镜像与地址、复位选项，导出到 FAT32 microSD 后在设备端操作。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">05 / PANEL</span>
+            <h3>设备自带屏、卡与网页</h3>
+            <p>支持 SPI3 ST7789 240×320 屏幕、1-bit SDMMC、六个按键与独立发送队列的 UART 桥；设备联网后可在同一局域网打开内置网页配置界面。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">06 / PORTABLE</span>
+            <h3>可复制的便携 EXE</h3>
+            <p>打包脚本按清单校验并收集 Python、pyOCD 与设备包，输出可直接复制到其他 Windows 10/11 x64 设备的 <code>publish/</code> 目录；界面使用系统 WebView2。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">02</span><span class="kicker__slash">/</span>BUILD FROM SOURCE</p>
+          <h2 class="section-title" id="start-title">两个仓库，<br>各自构建。</h2>
+          <p class="section-desc">项目没有发布预编译安装包：上位机用 .NET 8 构建，固件用 ESP-IDF 6.1 构建。先准备工具链，再按下面对应仓库的命令操作。</p>
+        </header>
+
+        <div class="start-grid">
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">01</span>
+              <div>
+                <h3>克隆上位机与固件仓库</h3>
+                <p><a href="https://github.com/lantiosity/Remote-Programmer-Host" target="_blank" rel="noopener noreferrer">Remote-Programmer-Host</a> 提供 C# 上位机，<a href="https://github.com/lantiosity/Remote-Programmer-Firmware" target="_blank" rel="noopener noreferrer">Remote-Programmer-Firmware</a> 提供 ESP32-S3 固件。两者独立维护，上位机不依赖固件源码目录。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">02</span>
+              <div>
+                <h3>构建并运行 Windows 上位机</h3>
+                <p>需要 Windows x64、.NET 8 SDK；运行目标烧录功能还需要 Python 3.10+ 与 pyOCD（可执行 <code>安装上位机依赖.cmd</code>，或设置 <code>WIRELINK_PYTHON</code>）。界面依赖系统 WebView2 Runtime。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">03</span>
+              <div>
+                <h3>构建 ESP32-S3 固件</h3>
+                <p>在仓库外安装 ESP-IDF 6.1 并激活环境，目标芯片为 ESP32-S3 N16R8（16 MiB Flash、8 MiB Octal PSRAM）。日常 OTA 使用构建产物 <code>esp_swdlink.bin</code>，完整烧录按 README 的分区地址执行。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">04</span>
+              <div>
+                <h3>可选：打包便携 EXE</h3>
+                <p>安装 Windows x64 Python、.NET 8 SDK 与 Visual Studio C++ Build Tools 后，先运行 <code>python tools/prepare-assets.py</code>，再运行 <code>.\build.cmd</code>；结果输出到 <code>publish/</code>。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">Windows 上位机 · .NET 8</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制上位机构建命令"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-comment"># 获取上位机</span>
+<span class="code-cmd">git clone https://github.com/lantiosity/Remote-Programmer-Host.git</span>
+<span class="code-cmd">Set-Location Remote-Programmer-Host</span>
+
+<span class="code-comment"># 构建 / 直接运行</span>
+<span class="code-cmd">dotnet build WireLink.App/WireLink.App.csproj -c Release</span>
+<span class="code-cmd">dotnet run --project WireLink.App</span>
+
+<span class="code-comment"># 生成便携 EXE（输出到 publish/）</span>
+<span class="code-cmd">python tools/prepare-assets.py</span>
+<span class="code-cmd">.\build.cmd</span></code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">ESP32-S3 固件 · ESP-IDF 6.1</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制固件构建命令"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-comment"># 获取固件，并在已激活的 ESP-IDF 6.1 环境中执行</span>
+<span class="code-cmd">git clone https://github.com/lantiosity/Remote-Programmer-Firmware.git</span>
+<span class="code-cmd">Set-Location Remote-Programmer-Firmware</span>
+<span class="code-cmd">idf.py set-target esp32s3</span>
+<span class="code-cmd">idf.py build</span>
+
+<span class="code-comment"># 首次烧录（COMx 改为实际下载端口）</span>
+<span class="code-cmd">idf.py -p COMx flash</span></code></pre>
+            </div>
+            <div class="note note--info">
+              <strong>没有预编译包，也不静默操作硬件</strong>
+              <p>仓库中的测试默认不会连接或写入硬件；硬件测试必须显式传参。真实 BLE 配对、下载与 OTA 回滚等项目仍待实板验收，具体清单见两个仓库的 README。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">03</span><span class="kicker__slash">/</span>PROJECT FILE</p>
+          <h2 class="section-title" id="details-title">两个仓库，<br>一份项目档案。</h2>
+          <p class="section-desc">上位机与固件各自带完整的 README、测试与打包说明；先读对应仓库文档，再决定要从哪一端开始。</p>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="eyebrow">REPOSITORIES</span>
+            <ul class="link-list">
+              <li><a href="https://github.com/lantiosity/Remote-Programmer-Host" target="_blank" rel="noopener noreferrer">Windows 上位机 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/Remote-Programmer-Firmware" target="_blank" rel="noopener noreferrer">ESP32-S3 固件 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/Remote-Programmer-Host/issues" target="_blank" rel="noopener noreferrer">问题反馈 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/">返回个人主页 <span aria-hidden="true">←</span></a></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">DETAILS</span>
+            <dl class="kv">
+              <div><dt>上位机</dt><dd>C# · .NET 8 · WinForms + WebView2</dd></div>
+              <div><dt>固件</dt><dd>C · ESP-IDF 6.1 · ESP32-S3 N16R8</dd></div>
+              <div><dt>接口</dt><dd>USB、Wi-Fi、BLE、目标 UART、SWD</dd></div>
+              <div><dt>离线目标</dt><dd>STM32H743VI（2 MiB）BIN 镜像</dd></div>
+              <div><dt>Release</dt><dd><span data-release-project="wirelink-host" data-release="stable-version">暂无 Release</span> · <span data-release-project="wirelink-host" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span></dd></div>
+              <div><dt>许可</dt><dd>仓库未声明开源许可，保留所有权利</dd></div>
+            </dl>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">RELEASE TRACKING</span>
+            <p>本页自动追踪上位机仓库的 GitHub Release，当前显示为 <strong data-release-project="wirelink-host" data-release="stable-version">暂无 Release</strong>（<span data-release-project="wirelink-host" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span>）。上位机发布新版本后，版本徽章、此处版本号与下载链接会自动同步；固件仓库的发布状态与构建说明请通过下方链接查看，硬件验收边界以两份 README 为准。</p>
+            <div class="release-links">
+              <a href="https://github.com/lantiosity/Remote-Programmer-Host/releases" target="_blank" rel="noopener noreferrer" data-release-project="wirelink-host" data-release="stable-link">上位机 Releases <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/lantiosity/Remote-Programmer-Firmware/releases" target="_blank" rel="noopener noreferrer">固件 Releases <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="small-note">版本、构建命令与验收范围以两个仓库的默认分支文档为准。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section more" aria-labelledby="more-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">MORE <span class="kicker__slash">/</span> 其他项目</p>
+          <h2 class="section-title" id="more-title">继续逛逛其他作品。</h2>
+          <a class="text-link more__link" href="/#work">在主页查看全部 <span aria-hidden="true">↗</span></a>
+        </header>
+        <nav class="more-grid" aria-label="其他项目产品页">
+          <a class="more-card" href="../LanStock/"><span class="more-card__top"><span>01 / 产品</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>LanStock</strong><small>本地优先的电子元器件库存软件</small></span></a>
+          <a class="more-card" href="../WHUCourseSeek/"><span class="more-card__top"><span>02 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>珞珈课寻</strong><small>武汉大学全校课表检索</small></span></a>
+          <a class="more-card" href="../IP6557/"><span class="more-card__top"><span>03 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>IP6557 快充监测模块</strong><small>STM32 桌充监测固件</small></span></a>
+          <a class="more-card" href="../dsh-token-fee/"><span class="more-card__top"><span>05 / 工具</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>dsh-token-fee</strong><small>DeepSeek Harness 实时花费</small></span></a>
+          <a class="more-card" href="../AStockHelper/"><span class="more-card__top"><span>06 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>AStockHelper</strong><small>A 股实时行情桌面小组件</small></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="/" aria-label="lantiosity / workbench，返回个人主页"><span class="brand__name">lantiosity</span><span class="brand__sub">/ workbench</span></a>
+        <p class="footer__tag">把想法，做成能运行的东西。</p>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a class="footer__home" href="/"><span aria-hidden="true">←</span> 返回个人主页</a>
+          <a href="/#work">全部作品</a>
+          <a href="https://github.com/lantiosity/Remote-Programmer-Host" target="_blank" rel="noopener noreferrer">上位机仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 lantiosity</span>
+        <span>本页为「WireLink 远程烧录器」产品页</span>
+        <a href="/">返回主页 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/release-tracker.js" defer></script>
+  <script src="../assets/js/product.js" defer></script>
+</body>
+</html>

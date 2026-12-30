@@ -31,7 +31,10 @@ EXTRA = (
 
 
 def main() -> int:
-    texts = [path.read_text(encoding="utf-8") for path in (ROOT / "index.html", ROOT / "src" / "main.ts")]
+    texts = [
+        path.read_text(encoding="utf-8")
+        for path in (ROOT / "index.html", ROOT / "src" / "main.ts", ROOT / "src" / "release-sync.ts")
+    ]
     chars = sorted({char for char in "\n".join(texts) + EXTRA if char >= " "})
     BUILD.mkdir(exist_ok=True)
     CHARS_FILE.write_text("".join(chars), encoding="utf-8")

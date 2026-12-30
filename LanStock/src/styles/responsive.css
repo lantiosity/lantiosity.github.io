@@ -86,6 +86,12 @@
     margin-left: auto;
   }
 
+  .nav-home {
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 10.5px;
+  }
+
   .section-head {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;

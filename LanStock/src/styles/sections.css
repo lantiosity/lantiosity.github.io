@@ -3505,6 +3505,17 @@
   line-height: 1.4;
 }
 
+.footer-home {
+  color: #e7d5b5;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.footer-home:hover {
+  color: #f4c883;
+}
+
 .footer-col h3 {
   margin: 6px 0 14px;
   color: #e7d5b5;

@@ -1,6 +1,7 @@
 import './styles/base.css';
 import './styles/sections.css';
 import './styles/responsive.css';
+import { syncReleases } from './release-sync';
 
 import {
   ArchiveRestore,
@@ -114,6 +115,7 @@ function renderIcons(root: HTMLElement | Document = document): void {
 }
 
 renderIcons();
+void syncReleases();
 
 /* Pointer clicks must not leave a focus outline behind; keyboard input
    restores the visible :focus-visible ring for navigation. */

@@ -64,12 +64,16 @@ test.describe('LanStock 主页：内容与基础体验', () => {
           )
         )
       ];
+      const homeLinks = [...document.querySelectorAll<HTMLAnchorElement>('a[href="/"]')].map(
+        (anchor) => anchor.getAttribute('href')
+      );
       return {
         broken: [...new Set(broken)],
         duplicates: [...new Set(duplicates)],
         externalWithoutRel,
         imagesWithoutAlt,
         githubLinks,
+        homeLinks,
         canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
         ogImage: document.querySelector('meta[property="og:image"]')?.getAttribute('content')
       };
@@ -80,7 +84,12 @@ test.describe('LanStock 主页：内容与基础体验', () => {
     expect(linkReport.externalWithoutRel).toEqual([]);
     expect(linkReport.imagesWithoutAlt).toBe(0);
     expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock');
-    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock/releases/latest');
+    expect(
+      linkReport.githubLinks.some((href) =>
+        /^https:\/\/github\.com\/lantiosity\/LanStock\/releases\/(latest|tag\/[^/]+)$/.test(href)
+      )
+    ).toBe(true);
+    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock/releases');
     expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock/issues');
     expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock');
     expect(
@@ -90,6 +99,7 @@ test.describe('LanStock 主页：内容与基础体验', () => {
           href === 'https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock'
       )
     ).toBe(true);
+    expect(linkReport.homeLinks.length).toBeGreaterThanOrEqual(2);
     expect(linkReport.canonical).toBe('https://lantiosity.github.io/LanStock/');
     expect(linkReport.ogImage).toBe('https://lantiosity.github.io/LanStock/og-image.png');
 
@@ -204,10 +214,13 @@ test.describe('LanStock 主页：交互组件', () => {
     const copyButton = page.locator('#copy-command');
 
     await expect(page.locator('.download-bar')).toContainText('v0.1.3');
-    await expect(page.locator('.download-bar')).toContainText('v0.2.0-rc.1');
-    await expect(
-      page.locator('.download-bar a[href="https://github.com/lantiosity/LanStock/releases/latest"]')
-    ).toBeVisible();
+    await expect(page.locator('.download-bar')).toContainText('预发布版');
+    const primaryDownload = page.locator('.download-bar a.btn-primary');
+    await expect(primaryDownload).toBeVisible();
+    await expect(primaryDownload).toHaveAttribute(
+      'href',
+      /^https:\/\/github\.com\/lantiosity\/LanStock\/releases\/(latest|tag\/v0\.1\.3)$/
+    );
     await expect(page.locator('.download-bar a[href="https://github.com/lantiosity/LanStock"]')).toBeVisible();
 
     await expect(copyButton).toContainText('复制命令');
@@ -236,6 +249,50 @@ test.describe('LanStock 主页：交互组件', () => {
     const dockerClipboard = await page.evaluate(() => navigator.clipboard.readText());
     expect(dockerClipboard).toContain('docker compose up -d --build');
     expect(dockerClipboard).toContain('LANSTOCK_STORAGE_TOKEN=');
+  });
+
+  test('GitHub Release 数据可自动更新版本、下载链接与 JSON-LD', async ({ page }) => {
+    await page.route('**/release-data.json', async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          schema: 1,
+          generatedAt: '2026-12-31T00:00:00.000Z',
+          projects: {
+            lanstock: {
+              repo: 'lantiosity/LanStock',
+              releasesUrl: 'https://github.com/lantiosity/LanStock/releases',
+              checkedAt: '2026-12-31T00:00:00.000Z',
+              stable: {
+                tag: 'v9.9.9',
+                name: 'LanStock 9.9.9',
+                url: 'https://github.com/lantiosity/LanStock/releases/tag/v9.9.9',
+                publishedAt: '2026-12-31T00:00:00.000Z',
+                assets: []
+              },
+              prerelease: null
+            }
+          }
+        })
+      });
+    });
+
+    await page.goto('./', { waitUntil: 'networkidle' });
+    await expect(page.locator('.release-pill .release-version')).toHaveText('v9.9.9');
+    await expect(page.locator('.download-kicker [data-release="stable-version"]')).toHaveText('v9.9.9');
+    await expect(page.locator('.hero-chip [data-release="stable-version"]')).toHaveText('v9.9.9');
+    await expect(page.locator('.download-bar a.btn-primary')).toHaveAttribute(
+      'href',
+      'https://github.com/lantiosity/LanStock/releases/tag/v9.9.9'
+    );
+    await expect(page.locator('.final-actions a.btn-amber')).toHaveAttribute(
+      'href',
+      'https://github.com/lantiosity/LanStock/releases/tag/v9.9.9'
+    );
+    const jsonLd = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) || '{}');
+    expect(jsonLd.softwareVersion).toBe('9.9.9');
+    expect(jsonLd.downloadUrl).toBe('https://github.com/lantiosity/LanStock/releases/tag/v9.9.9');
   });
 
   test('常见问题同一时间只展开一项', async ({ page }) => {

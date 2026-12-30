@@ -1,0 +1,9 @@
+{
+  "lanstock": "lantiosity/LanStock",
+  "whucourseseek": "lantiosity/WHUCourseSeek-app",
+  "ip6557": "lantiosity/IP6557-FastChargeModule",
+  "wirelink-host": "lantiosity/Remote-Programmer-Host",
+  "wirelink-firmware": "lantiosity/Remote-Programmer-Firmware",
+  "dsh-token-fee": "lantiosity/dsh-token-fee",
+  "astockhelper": "lantiosity/AStockHelper"
+}

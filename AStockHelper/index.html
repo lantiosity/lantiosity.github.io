@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AStockHelper — A 股实时行情桌面小组件 · lantiosity</title>
+  <meta name="description" content="AStockHelper：基于 TickDB WebSocket 的 Windows 桌面端 A 股实时行情悬浮窗，支持自选股搜索、实时涨跌显示、休市标识、位置与自选自动保存。">
+  <meta name="author" content="lantiosity">
+  <meta name="theme-color" content="#f3f1fa">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://lantiosity.github.io/AStockHelper/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="lantiosity / projects">
+  <meta property="og:title" content="AStockHelper — 把自选股，放在桌面一角。">
+  <meta property="og:description" content="基于 TickDB WebSocket 的 A 股实时行情悬浮窗：无边框、可拖动、搜索自选股，涨红跌绿一眼分辨。">
+  <meta property="og:url" content="https://lantiosity.github.io/AStockHelper/">
+  <meta property="og:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AStockHelper — A 股实时行情桌面小组件">
+  <meta name="twitter:description" content="TickDB WebSocket 实时行情 + REST 快照兜底，无边框悬浮窗与自选股搜索。">
+  <meta name="twitter:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/product-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/product-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+<body class="project-page page-stock">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="lantiosity / projects，返回个人主页">
+        <span class="brand__name">lantiosity</span><span class="brand__sub">/ projects</span>
+      </a>
+      <nav class="topbar__nav" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#start">开始使用</a>
+        <a href="#details">项目信息</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> 返回主页</a>
+        <a class="topbar__ext" href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__no">PROJECT 06</span><span class="kicker__slash">/</span>桌面小组件 · 实时行情</p>
+          <div class="badge-row">
+            <span class="badge badge--release"><i aria-hidden="true"></i><span data-release-project="astockhelper" data-release="stable-version">v0.0.1</span><span data-release-project="astockhelper" data-release="stable-label" data-release-label="稳定版已发布">稳定版已发布</span></span>
+            <span class="badge">MIT</span>
+            <span class="badge">Windows 10 / 11</span>
+            <span class="badge">TickDB WebSocket</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">AStockHelper</h1>
+          <p class="hero__script">A-Share Desktop Ticker</p>
+          <p class="hero__tagline">把自选股，放在桌面一角。</p>
+          <p class="hero__lead">一个基于 TickDB WebSocket 的 Windows 桌面 A 股实时行情悬浮窗：无边框、可拖动，高度随自选股数量和屏幕 DPI 自适应，涨红跌绿一眼分辨。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/lantiosity/AStockHelper/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="astockhelper" data-release="stable-link">下载最新版 <span aria-hidden="true">↓</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="btn btn--ghost" href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+          </div>
+          <ul class="facts">
+            <li><span>平台</span><strong>Windows 10 / 11 · x64</strong></li>
+            <li><span>行情</span><strong>TickDB WebSocket + REST</strong></li>
+            <li><span>许可</span><strong>MIT</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="mock mock--stock" role="img" aria-label="AStockHelper 界面示意：无边框悬浮窗内包含搜索框与三行示例自选股行情，分别以红色和蓝色显示涨跌，底部标注已收盘与演示数据。">
+            <div class="stock-widget" aria-hidden="true">
+              <div class="stock-head">
+                <span class="stock-brand"><i></i>AStockHelper</span>
+                <span class="stock-status"><i></i>WebSocket · 已连接</span>
+                <span class="stock-actions"><b>–</b><b>×</b></span>
+              </div>
+              <div class="stock-search"><span>输入股票名称或代码，例如 600519…</span><kbd>搜索</kbd></div>
+              <div class="stock-list">
+                <div class="stock-row stock-row--up">
+                  <div><strong>示例行情 A</strong><small>600000 · 自选</small></div>
+                  <div class="stock-quote stock-quote--up"><strong>10.26</strong><span>+0.59%</span></div>
+                  <svg viewBox="0 0 80 28" preserveAspectRatio="none" aria-hidden="true"><path d="M2 22C14 21 20 15 32 18S50 8 64 10 73 4 78 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stock-row stock-row--down">
+                  <div><strong>示例行情 B</strong><small>300750 · 自选</small></div>
+                  <div class="stock-quote stock-quote--down"><strong>268.40</strong><span>−0.62%</span></div>
+                  <svg viewBox="0 0 80 28" preserveAspectRatio="none" aria-hidden="true"><path d="M2 7C15 8 22 15 35 13S54 22 65 19 73 25 78 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+                <div class="stock-row stock-row--up">
+                  <div><strong>示例行情 C</strong><small>000858 · 自选</small></div>
+                  <div class="stock-quote stock-quote--up"><strong>142.80</strong><span>+1.08%</span></div>
+                  <svg viewBox="0 0 80 28" preserveAspectRatio="none" aria-hidden="true"><path d="M2 23C16 22 22 16 34 18S50 10 63 12 72 5 78 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="stock-foot"><span><i></i>已收盘 · 显示最近行情</span><span>DEMO · 界面示意</span></div>
+            </div>
+            <p class="visual-caption">界面示意 · 非实时数据</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">01</span><span class="kicker__slash">/</span>WHAT IT DOES</p>
+          <h2 class="section-title" id="features-title">行情要快，<br>摆在桌面上要安静。</h2>
+          <p class="section-desc">它不抢焦点、不铺满屏幕：无边框的小窗口停在桌面一角，实时推送与快照兜底轮换，自选和位置自动记住。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__no">01 / REALTIME + FALLBACK</span>
+            <h3>实时推送，快照兜底</h3>
+            <p>行情通过 TickDB WebSocket 实时推送；应用启动、新增自选和每分钟刷新时用 REST 行情快照兜底，休市或断流时也能显示最近行情。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">02 / SEARCH</span>
+            <h3>内置 A 股代码与名称</h3>
+            <p>内置约 4,900+ 条 A 股代码与名称（沪、深、北），按股票名称或代码搜索，点击结果即可添加到自选列表。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">03 / FLOATING WINDOW</span>
+            <h3>无边框悬浮窗，随内容伸缩</h3>
+            <p>可拖动、非始终置顶，右上角支持最小化与关闭；窗口高度随自选股数量和屏幕 DPI 自适应，桌面不被无效留白占满。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">04 / COLORS</span>
+            <h3>涨红跌绿，休市变灰</h3>
+            <p>涨红、跌绿、持平灰；休市时股票名称显示为灰色，开盘时为黑色。字体优先使用 DINW10-Medium，缺失时回退 Segoe UI / 微软雅黑。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">05 / LOCAL STATE</span>
+            <h3>自选和窗口位置自动恢复</h3>
+            <p>自选股列表与窗口位置保存在 <code>%AppData%\AStockWidget\settings.json</code>，下次启动自动恢复；API Key 只保存在本地配置文件中，不会提交。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">06 / MARKET CALENDAR</span>
+            <h3>认得住休市日</h3>
+            <p>内置约 4,900+ 条股票库与 2024–2026 年 A 股节假日 / 调休日历；休市判断优先使用 TickDB 市场状态字段，缺失时按北京时间工作日、节假日与交易时段推算。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">02</span><span class="kicker__slash">/</span>GET STARTED</p>
+          <h2 class="section-title" id="start-title">下载即用，<br>填入自己的 API Key。</h2>
+          <p class="section-desc">发布包面向 Windows 10 / 11 x64，提供含运行时与不含运行时两种压缩包。使用前需要一个 TickDB API Key。</p>
+        </header>
+
+        <div class="start-grid">
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">01</span>
+              <div>
+                <h3>从 GitHub Releases 下载</h3>
+                <p>在 <a href="https://github.com/lantiosity/AStockHelper/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="astockhelper" data-release="stable-link">最新 Release</a> 选择适合的 Windows x64 压缩包：含 .NET 运行时版本开箱即用，不含运行时版本需要系统已安装 .NET 8 运行时。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">02</span>
+              <div>
+                <h3>填入 TickDB API Key</h3>
+                <p>首次运行后，在运行目录的 <code>config.json</code> 中填写 <code>ApiKey</code> 与 WebSocket 地址（默认 <code>wss://api.tickdb.ai/v1/realtime</code>），保存后重启应用。Key 只保存在本地。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">03</span>
+              <div>
+                <h3>搜索、添加、拖动摆放</h3>
+                <p>在顶部搜索框输入股票名称或代码，点击结果添加自选；鼠标悬停在自选行上点击右侧 × 可删除。按住顶部标题栏可拖动窗口，位置会自动保存。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">04</span>
+              <div>
+                <h3>按需更新内置数据</h3>
+                <p>需要刷新股票代码 / 名称数据库或节假日日历时，可在源码目录运行 <code>python tools/generate_data.py</code>，脚本会从公开数据源下载并写入 <code>src/AStockWidget/Data/</code>。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="download-card">
+              <span class="eyebrow">LATEST RELEASE</span>
+              <h3>Windows x64 桌面小组件</h3>
+              <p>当前稳定版 <strong data-release-project="astockhelper" data-release="stable-version">v0.0.1</strong>，提供含运行时 / 不含运行时两种压缩包。版本号与下载地址会自动跟踪 GitHub 最新稳定 Release。</p>
+              <div class="action-row">
+                <a class="btn btn--primary" href="https://github.com/lantiosity/AStockHelper/releases/latest" target="_blank" rel="noopener noreferrer" data-release-project="astockhelper" data-release="stable-link">下载最新版 <span aria-hidden="true">↓</span><span class="sr-only">（在新标签页打开）</span></a>
+                <a class="btn btn--ghost" href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">查看仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+              </div>
+              <p class="small-note">行情数据由 TickDB 提供，需要自备 API Key；界面示意中的数字均为演示值，不构成投资建议。</p>
+            </div>
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">从源码构建 · .NET 8 SDK</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制源码构建命令"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-comment"># AStockWidget 目录（环境：.NET 8 SDK + WebView2 Runtime）</span>
+<span class="code-cmd">dotnet restore</span>
+<span class="code-cmd">dotnet build -c Release</span>
+<span class="code-cmd">dotnet run --project src/AStockWidget -c Release</span>
+
+<span class="code-comment"># 首次运行生成 config.json，填入 TickDB API Key 后重启</span></code></pre>
+            </div>
+            <div class="note note--info">
+              <strong>开源协议</strong>
+              <p>项目采用 MIT License，允许自由使用、修改、分发及商用，仅需保留版权与许可声明。行情数据来自第三方，使用前请自行确认数据服务条款。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">03</span><span class="kicker__slash">/</span>PROJECT FILE</p>
+          <h2 class="section-title" id="details-title">项目信息与入口。</h2>
+          <p class="section-desc">源码、Issue、Release 与数据更新脚本都在 GitHub 仓库中；本页版本号与下载入口自动跟随最新稳定 Release。</p>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="eyebrow">LINKS</span>
+            <ul class="link-list">
+              <li><a href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/AStockHelper/releases" target="_blank" rel="noopener noreferrer" data-release-project="astockhelper" data-release="stable-link">GitHub Releases <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/AStockHelper/issues" target="_blank" rel="noopener noreferrer">问题反馈 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/">返回个人主页 <span aria-hidden="true">←</span></a></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">DETAILS</span>
+            <dl class="kv">
+              <div><dt>平台</dt><dd>Windows 10 / 11 · x64</dd></div>
+              <div><dt>技术栈</dt><dd>.NET 8 · WinForms · WebView2</dd></div>
+              <div><dt>行情源</dt><dd>TickDB WebSocket + REST 快照</dd></div>
+              <div><dt>状态存储</dt><dd>%AppData%\AStockWidget\settings.json（本地）</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+            </dl>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">RELEASE TRACKING</span>
+            <p>当前最新稳定版为 <strong data-release-project="astockhelper" data-release="stable-version">v0.0.1</strong>，下载按钮自动指向对应的 GitHub Release。发布新版本后无需修改本页。</p>
+            <div class="release-links">
+              <a href="https://github.com/lantiosity/AStockHelper/releases" target="_blank" rel="noopener noreferrer">全部 Release <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">→</span></a>
+            </div>
+            <p class="small-note">发布页的压缩包名称前缀可能随版本变化，以下载页实际资产为准。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section more" aria-labelledby="more-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">MORE <span class="kicker__slash">/</span> 其他项目</p>
+          <h2 class="section-title" id="more-title">继续逛逛其他作品。</h2>
+          <a class="text-link more__link" href="/#work">在主页查看全部 <span aria-hidden="true">↗</span></a>
+        </header>
+        <nav class="more-grid" aria-label="其他项目产品页">
+          <a class="more-card" href="../LanStock/"><span class="more-card__top"><span>01 / 产品</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>LanStock</strong><small>本地优先的电子元器件库存软件</small></span></a>
+          <a class="more-card" href="../WHUCourseSeek/"><span class="more-card__top"><span>02 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>珞珈课寻</strong><small>武汉大学全校课表检索</small></span></a>
+          <a class="more-card" href="../IP6557/"><span class="more-card__top"><span>03 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>IP6557 快充监测模块</strong><small>STM32 桌充监测固件</small></span></a>
+          <a class="more-card" href="../WireLink/"><span class="more-card__top"><span>04 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>WireLink</strong><small>ESP32-S3 远程烧录器</small></span></a>
+          <a class="more-card" href="../dsh-token-fee/"><span class="more-card__top"><span>05 / 工具</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>dsh-token-fee</strong><small>DeepSeek Harness 实时花费</small></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="/" aria-label="lantiosity / workbench，返回个人主页"><span class="brand__name">lantiosity</span><span class="brand__sub">/ workbench</span></a>
+        <p class="footer__tag">把想法，做成能运行的东西。</p>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a class="footer__home" href="/"><span aria-hidden="true">←</span> 返回个人主页</a>
+          <a href="/#work">全部作品</a>
+          <a href="https://github.com/lantiosity/AStockHelper" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 lantiosity</span>
+        <span>本页为「AStockHelper」产品页</span>
+        <a href="/">返回主页 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/release-tracker.js" defer></script>
+  <script src="../assets/js/product.js" defer></script>
+</body>
+</html>

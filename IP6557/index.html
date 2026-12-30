@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP6557 快充监测模块 — STM32 桌充监测固件 · lantiosity</title>
+  <meta name="description" content="基于 STM32F103C6T6A 的 IP6557 桌充监测固件：INA226 测量输出支路，1.06 英寸 ST7735 彩屏显示电压、电流、功率、累计能量与充电时长，PA6 采集 NTC、PB8/PB9 控制风扇。">
+  <meta name="author" content="lantiosity">
+  <meta name="theme-color" content="#f3f1fa">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://lantiosity.github.io/IP6557/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="lantiosity / projects">
+  <meta property="og:title" content="IP6557 快充监测模块 — 把充电输出变成四行清楚的读数">
+  <meta property="og:description" content="STM32F103C6T6A + INA226 + ST7735 的桌充监测固件，支持电压、电流、功率、能量、时长与 NTC 风扇控制。">
+  <meta property="og:url" content="https://lantiosity.github.io/IP6557/">
+  <meta property="og:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IP6557 快充监测模块 — STM32 桌充监测固件">
+  <meta name="twitter:description" content="INA226 输出计量、ST7735 彩屏、能量与时长统计、NTC 风扇调速。">
+  <meta name="twitter:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/product-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/product-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+<body class="project-page page-ip">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="lantiosity / projects，返回个人主页">
+        <span class="brand__name">lantiosity</span><span class="brand__sub">/ projects</span>
+      </a>
+      <nav class="topbar__nav" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#start">开始使用</a>
+        <a href="#details">项目信息</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> 返回主页</a>
+        <a class="topbar__ext" href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__no">PROJECT 03</span><span class="kicker__slash">/</span>硬件 · 固件</p>
+          <div class="badge-row">
+            <span class="badge badge--release"><i aria-hidden="true"></i><span data-release-project="ip6557" data-release="stable-version">暂无 Release</span><span data-release-project="ip6557" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span></span>
+            <span class="badge">STM32F103C6T6A</span>
+            <span class="badge">Keil / LLVM</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">IP6557<br>快充监测模块</h1>
+          <p class="hero__script">FastChargeModule</p>
+          <p class="hero__tagline">把充电输出，变成四行清楚的读数。</p>
+          <p class="hero__lead">一款基于 STM32F103C6T6A 的桌充监测固件：通过 INA226 测量输出支路，在 1.06 英寸 ST7735 彩屏上显示电压、电流、功率、累计能量与充电时长，并根据 NTC 温度控制风扇。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">查看源码 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+            <a class="btn btn--ghost" href="#start">构建说明 <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="boundary">
+            <span class="boundary__tag">适配范围</span>
+            <p>这块板的 IP6557 没有连接 I²C。固件只通过 PB6/PB7 读取 INA226（七位地址 <code class="inline-code">0x40</code>，分流电阻 5 mΩ），<strong>不配置快充协议，也不控制输出开关</strong>。移植前请核对仓库里的板级接线与默认参数。</p>
+          </div>
+          <ul class="facts">
+            <li><span>主控</span><strong>STM32F103C6T6A</strong></li>
+            <li><span>计量</span><strong>INA226 · 5 mΩ</strong></li>
+            <li><span>显示</span><strong>ST7735 · 160×96</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="mock mock--charge">
+            <div class="charge-topline" aria-hidden="true"><span><i></i>MONITOR / OUTPUT</span><span>SIMULATED DISPLAY</span></div>
+            <div class="charge-frame">
+              <img src="../assets/images/projects/ip6557-duration.png" width="640" height="384" alt="IP6557 监测固件屏幕模拟：蓝色 U 12.345 V、绿色 I 2.4685 A、黄色 P 30.477 W、粉色 T 01:02:03 四行读数。">
+            </div>
+            <div class="charge-thumbs" aria-hidden="true">
+              <div class="charge-thumb"><img src="../assets/images/projects/ip6557-mwh.png" width="640" height="384" alt=""><span>E / mWh 页面<br>累计能量</span></div>
+              <div class="charge-thumb"><img src="../assets/images/projects/ip6557-wh.png" width="640" height="384" alt=""><span>E / Wh 页面<br>按 Wh 显示</span></div>
+            </div>
+            <figcaption class="visual-caption">固件 TFT 屏幕模拟预览 · 读数为演示值</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">01</span><span class="kicker__slash">/</span>WHAT IT DOES</p>
+          <h2 class="section-title" id="features-title">读数要准，<br>边界要清楚。</h2>
+          <p class="section-desc">它专注做好「监测」这件事：输出支路的电压、电流、功率、能量与时长都在一块小屏里说清楚，同时把不负责的协议控制留在边界之外。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__no">01 / METERING</span>
+            <h3>输出支路计量</h3>
+            <p>INA226 连接在 PB6/PB7，七位地址 <code>0x40</code>、分流电阻 5 mΩ。固件持续读取输出支路的电压、电流与功率，为屏幕读数与能量累计提供数据。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">02 / DISPLAY</span>
+            <h3>四行读数，一块小彩屏</h3>
+            <p>1.06 英寸 ST7735 彩屏，160×96 可见区等分为四行：V、I、P 与 E/T。默认 8 MHz 外部晶振、72 MHz 主频、36 MHz SPI，180° 横屏显示。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">03 / ENERGY &amp; TIME</span>
+            <h3>能量与时长轮换显示</h3>
+            <p>第四行在能量 E 与充电时长 T 之间每 4 秒轮换，能量支持 mWh 与 Wh 页面。输出关断超过 12 秒后，下一次恢复输出时累计值同步清零。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">04 / THERMAL</span>
+            <h3>NTC 测温与风扇调速</h3>
+            <p>PA6 采集 NTC 温度，PB8/PB9 控制风扇；默认参数在 <code>Core/Inc/board.h</code> 中集中定义。主控复位或掉电会丢失 RAM 中尚未持久化的累计值。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">05 / BUILD</span>
+            <h3>Keil 与 LLVM 两套构建</h3>
+            <p>仓库同时保留 µVision 工程与 LLVM 命令行构建脚本，配套主机替身测试、滤波响应测试与工程校验脚本；寄存器驱动，无 CubeMX 生成步骤。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">06 / ON THE BENCH</span>
+            <h3>把实板验证写进文档</h3>
+            <p>仓库保留台架记录、历史镜像 SHA-256 清单与已知限制。36 MHz SPI 属于超频配置，屏幕异常时可切换 18 MHz 版本；PA1/PA2 接线相反时有对应变体。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">02</span><span class="kicker__slash">/</span>BUILD &amp; FLASH</p>
+          <h2 class="section-title" id="start-title">从源码到 HEX，<br>在本地完成构建。</h2>
+          <p class="section-desc">仓库提供源码、工程配置、测试与文档；HEX 与 BIN 可在本地构建生成，仓库不附带出厂固件备份。稳定版二进制（如有）以 GitHub Releases 为准。</p>
+        </header>
+
+        <div class="start-grid">
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">01</span>
+              <div>
+                <h3>获取工程</h3>
+                <p>克隆仓库后按 README 核对<a href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">板级接线与默认参数</a>；工程名和构建产物基名仍为 <code>01_IP6557-FastChargeModule_261222</code>。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">02</span>
+              <div>
+                <h3>用 LLVM 构建并跑主机测试</h3>
+                <p>需要 PowerShell 7、LLVM/clang 工具链、GCC 主机编译器与 Python 3.14。脚本只在本地编译和测试，不会连接设备；首次使用请确保相关命令在 PATH 中。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">03</span>
+              <div>
+                <h3>或打开 Keil µVision 工程</h3>
+                <p>准备 Arm Compiler 6.23 与 Keil.STM32F1xx_DFP 2.4.1，打开 <code>MDK-ARM/01_IP6557-FastChargeModule_261222.uvprojx</code>，按 F7 生成 HEX。Keil 与 LLVM 镜像的校验值分开记录，不要混用。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">04</span>
+              <div>
+                <h3>烧录并读回校验</h3>
+                <p>烧录 BIN 的起始地址为 <code>0x08000000</code>，HEX 已包含地址。烧录前核对硬件版本，完成后读回并与所选镜像比较；需要保留的本地构建产物请提前另存。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">LLVM · PowerShell</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制构建命令"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-comment"># 获取工程</span>
+<span class="code-cmd">git clone https://github.com/lantiosity/IP6557-FastChargeModule.git</span>
+<span class="code-cmd">Set-Location IP6557-FastChargeModule</span>
+
+<span class="code-comment"># 主机测试 + 默认 / 18 MHz / 对调 DC-RST 三版固件</span>
+<span class="code-cmd">./tmp/tools/build.ps1 -Test</span>
+
+<span class="code-comment"># 核对 Keil 引用、文档链接、HEX/BIN 内容与向量表</span>
+<span class="code-cmd">py -3.14 tmp/tools/verify_project.py</span></code></pre>
+            </div>
+            <div class="note note--info">
+              <strong>先看适配边界，再接线</strong>
+              <p>固件不配置 IP6557 的快充协议，也不控制输出开关。仓库文档同时列出了实板限制，例如 36 MHz SPI 超频、空载风扇电压与带载散热尚待进一步确认；请以 <a href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">仓库最新说明</a> 为准。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">03</span><span class="kicker__slash">/</span>PROJECT FILE</p>
+          <h2 class="section-title" id="details-title">项目信息与入口。</h2>
+          <p class="section-desc">完整的板级接线、运行说明、台架记录与历史校验清单都在仓库文档中；开始移植前建议先读完它们。</p>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="eyebrow">LINKS</span>
+            <ul class="link-list">
+              <li><a href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/IP6557-FastChargeModule/issues" target="_blank" rel="noopener noreferrer">问题反馈 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/LanStock/">其他项目 · LanStock <span aria-hidden="true">→</span></a></li>
+              <li><a href="/">返回个人主页 <span aria-hidden="true">←</span></a></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">DETAILS</span>
+            <dl class="kv">
+              <div><dt>主控</dt><dd>STM32F103C6T6A · 72 MHz</dd></div>
+              <div><dt>显示</dt><dd>ST7735 1.06 英寸彩屏 · 160×96</dd></div>
+              <div><dt>外设</dt><dd>INA226、NTC（PA6）、风扇（PB8/PB9）</dd></div>
+              <div><dt>构建</dt><dd>Keil µVision / LLVM 命令行</dd></div>
+              <div><dt>Release</dt><dd><span data-release-project="ip6557" data-release="stable-version">暂无 Release</span> · <span data-release-project="ip6557" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span></dd></div>
+              <div><dt>许可</dt><dd>仓库未声明开源许可，保留所有权利</dd></div>
+            </dl>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">RELEASE TRACKING</span>
+            <p>发布状态随 GitHub Release 自动同步，当前显示为 <strong data-release-project="ip6557" data-release="stable-version">暂无 Release</strong>（<span data-release-project="ip6557" data-release="stable-label" data-release-label="稳定版已发布">从源码构建</span>）。有新版本发布后，版本徽章、此处版本号与下载入口会一起更新；没有 Release 时按上方说明在本地构建。</p>
+            <div class="release-links">
+              <a href="https://github.com/lantiosity/IP6557-FastChargeModule/releases" target="_blank" rel="noopener noreferrer" data-release-project="ip6557" data-release="stable-link">Releases <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="small-note">固件文档与芯片资料请以仓库默认分支为准。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section more" aria-labelledby="more-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">MORE <span class="kicker__slash">/</span> 其他项目</p>
+          <h2 class="section-title" id="more-title">继续逛逛其他作品。</h2>
+          <a class="text-link more__link" href="/#work">在主页查看全部 <span aria-hidden="true">↗</span></a>
+        </header>
+        <nav class="more-grid" aria-label="其他项目产品页">
+          <a class="more-card" href="../LanStock/"><span class="more-card__top"><span>01 / 产品</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>LanStock</strong><small>本地优先的电子元器件库存软件</small></span></a>
+          <a class="more-card" href="../WHUCourseSeek/"><span class="more-card__top"><span>02 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>珞珈课寻</strong><small>武汉大学全校课表检索</small></span></a>
+          <a class="more-card" href="../WireLink/"><span class="more-card__top"><span>04 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>WireLink</strong><small>ESP32-S3 远程烧录器</small></span></a>
+          <a class="more-card" href="../dsh-token-fee/"><span class="more-card__top"><span>05 / 工具</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>dsh-token-fee</strong><small>DeepSeek Harness 实时花费</small></span></a>
+          <a class="more-card" href="../AStockHelper/"><span class="more-card__top"><span>06 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>AStockHelper</strong><small>A 股实时行情桌面小组件</small></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="/" aria-label="lantiosity / workbench，返回个人主页"><span class="brand__name">lantiosity</span><span class="brand__sub">/ workbench</span></a>
+        <p class="footer__tag">把想法，做成能运行的东西。</p>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a class="footer__home" href="/"><span aria-hidden="true">←</span> 返回个人主页</a>
+          <a href="/#work">全部作品</a>
+          <a href="https://github.com/lantiosity/IP6557-FastChargeModule" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 lantiosity</span>
+        <span>本页为「IP6557 快充监测模块」产品页</span>
+        <a href="/">返回主页 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/release-tracker.js" defer></script>
+  <script src="../assets/js/product.js" defer></script>
+</body>
+</html>

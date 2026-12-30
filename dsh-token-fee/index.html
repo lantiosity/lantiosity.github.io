@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>dsh-token-fee — DeepSeek Harness 会话实时花费插件 · lantiosity</title>
+  <meta name="description" content="dsh-token-fee 为 DeepSeek Harness 网页端提供实时会话花费胶囊：按供应商与模型拆账，支持峰谷分时定价、子代理与辅助花费统计，多币种展示与热更新价目表。MIT 许可。">
+  <meta name="author" content="lantiosity">
+  <meta name="theme-color" content="#f3f1fa">
+  <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://lantiosity.github.io/dsh-token-fee/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="lantiosity / projects">
+  <meta property="og:title" content="dsh-token-fee — 每一笔会话花费，都算得清楚。">
+  <meta property="og:description" content="DeepSeek Harness 网页端实时费用胶囊：按供应商与模型拆账，峰谷分时计价，子代理与辅助花费一并计入。">
+  <meta property="og:url" content="https://lantiosity.github.io/dsh-token-fee/">
+  <meta property="og:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="dsh-token-fee — DeepSeek Harness 实时花费插件">
+  <meta name="twitter:description" content="按供应商与模型拆账，峰谷分时计价，子代理与辅助花费一并计入。">
+  <meta name="twitter:image" content="https://lantiosity.github.io/assets/images/og-cover.png">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../assets/fonts/product-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/product-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+<body class="project-page page-fee">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/" aria-label="lantiosity / projects，返回个人主页">
+        <span class="brand__name">lantiosity</span><span class="brand__sub">/ projects</span>
+      </a>
+      <nav class="topbar__nav" aria-label="页面导航">
+        <a href="#features">能力</a>
+        <a href="#start">开始使用</a>
+        <a href="#details">项目信息</a>
+      </nav>
+      <div class="topbar__actions">
+        <a class="back-link" href="/"><span aria-hidden="true">←</span> 返回主页</a>
+        <a class="topbar__ext" href="https://github.com/lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__layout">
+        <div class="hero__copy">
+          <p class="kicker"><span class="kicker__no">PROJECT 05</span><span class="kicker__slash">/</span>开发者工具 · DSH 插件</p>
+          <div class="badge-row">
+            <span class="badge badge--release"><i aria-hidden="true"></i><span data-release-project="dsh-token-fee" data-release="stable-version">v0.6.2</span><span data-release-project="dsh-token-fee" data-release="stable-label" data-release-label="稳定版已发布">稳定版已发布</span></span>
+            <span class="badge">MIT</span>
+            <span class="badge">dsh web 插件</span>
+          </div>
+          <h1 class="hero__title" id="hero-title">dsh-token-fee</h1>
+          <p class="hero__script">for DeepSeek Harness</p>
+          <p class="hero__tagline">每一笔会话花费，都算得清楚。</p>
+          <p class="hero__lead">为 DeepSeek Harness 网页端（<strong>dsh web</strong>）加一枚实时费用胶囊：按供应商与模型拆账，支持峰谷分时定价，并把子代理、自动审核与搜索的辅助花费一并计入合计。</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#start">安装到 DSH <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="https://github.com/lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+          </div>
+          <ul class="facts">
+            <li><span>形态</span><strong>DSH Web 插件</strong></li>
+            <li><span>许可</span><strong>MIT</strong></li>
+            <li><span>入口</span><strong>费用胶囊 + 明细面板</strong></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="mock mock--fee" role="img" aria-label="dsh-token-fee 界面示意：本次会话花费 0.42 元、高峰模式与剩余时间；下方为模型 A 和模型 B 的费用明细与占比，并显示子代理和辅助花费已计入。">
+            <div class="fee-top"><span><i></i>DeepSeek Harness / token_fee</span><span class="fee-badge">界面示意</span></div>
+            <div class="fee-panel">
+              <div class="fee-head"><span>本次会话花费</span><span class="fee-live"><i></i>实时</span></div>
+              <div class="fee-capsule">
+                <span>¥</span><strong>0.42</strong>
+                <span class="fee-mode">峰谷 · 高峰 · 剩余 01:22:32</span>
+              </div>
+              <div class="fee-divider"></div>
+              <div class="fee-row"><span><i class="fee-dot fee-dot--a"></i>模型 A<span class="fee-route">供应商 A</span></span><strong>¥0.29</strong></div>
+              <div class="fee-bar"><i></i></div>
+              <div class="fee-row"><span><i class="fee-dot fee-dot--b"></i>模型 B<span class="fee-route">供应商 B</span></span><strong>¥0.13</strong></div>
+              <div class="fee-bar fee-bar--b"><i></i></div>
+              <div class="fee-meta"><span>子代理用量 <b>已计入</b></span><span>辅助花费 <b>已计入</b></span></div>
+            </div>
+            <div class="fee-cmd"><span>$</span> dsh plugin --profile web add "@lantiosity/dsh-token-fee"</div>
+            <p class="visual-caption">界面示意 · 非真实账单</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">01</span><span class="kicker__slash">/</span>WHAT IT DOES</p>
+          <h2 class="section-title" id="features-title">不只看总额，<br>更看清钱花在哪。</h2>
+          <p class="section-desc">同一会话里可能混用供应商、模型与峰谷时段，还可能有子代理和辅助调用。它把这些账拆开算，再按同一张价目表合并。</p>
+        </header>
+
+        <div class="feature-grid">
+          <article class="card">
+            <span class="card__no">01 / LIVE CAPSULE</span>
+            <h3>输入框下方的费用胶囊</h3>
+            <p>默认以人民币显示当前会话花费，精确到分（四舍五入）。点击即可展开明细；也可以切换展示币种，让数字跟着账单走。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">02 / BREAKDOWN</span>
+            <h3>按供应商与模型拆账</h3>
+            <p>明细面板按供应商分组，每个模型默认只显示总 token 数与费用；点开后才是缓存未命中、缓存命中、缓存写入、输出四类 token 的数量与金额。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">03 / PEAK &amp; OFF-PEAK</span>
+            <h3>峰谷分时，实时倒计时</h3>
+            <p>可为高峰与空闲时段设置不同单价，并自定义时区、高峰星期与时段。胶囊上会显示当前时段与距离下一次切换的剩余时间。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">04 / SUBAGENTS</span>
+            <h3>子代理用量也算进来</h3>
+            <p>当前会话调用的子代理消耗计入合计，并在明细中单独成组；嵌套子代理递归归入其直接父代理（最多 4 层，单次最多统计 64 个子代理）。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">05 / AUXILIARY</span>
+            <h3>自动审核与搜索的辅助花费</h3>
+            <p>自动审核等带 <code>purpose</code> 的辅助调用按同一价目表折算；搜索按提供方配置单价，内置价仅对应 DeepSeek 官方 Search API。未配置的提供方只显示次数。</p>
+          </article>
+          <article class="card">
+            <span class="card__no">06 / MULTI-CURRENCY</span>
+            <h3>多币种并列，价目热更新</h3>
+            <p>不同币种始终并列累加，只有全部外币都有汇率时才给出折算合计。价目表保存在 <code>&lt;DSH_HOME&gt;/token-fee.json</code>，按修改时间热读，改完无需重启。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">02</span><span class="kicker__slash">/</span>INSTALL</p>
+          <h2 class="section-title" id="start-title">装上插件，重启 <br>dsh web。</h2>
+          <p class="section-desc">支持插件管理器与命令行两种安装方式。安装完成后重启 dsh web 并硬刷新浏览器；若没有出现费用胶囊，请查看 DSH 启动日志。</p>
+        </header>
+
+        <div class="start-grid">
+          <div class="steps">
+            <div class="step">
+              <span class="step__no">01</span>
+              <div>
+                <h3>用插件管理器安装</h3>
+                <p>在 DSH 侧栏打开 <strong>插件 → 添加插件</strong>，输入包名 <code>@lantiosity/dsh-token-fee</code>、简写 <code>github:lantiosity/dsh-token-fee</code>，或仓库地址。确认后安装并立即启用。</p>
+                <p>也可以跳过 DSH，用 npm 网页版查看包信息：<a href="https://www.npmjs.com/package/@lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">npm 上的 @lantiosity/dsh-token-fee</a>。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">02</span>
+              <div>
+                <h3>或使用命令行</h3>
+                <p>执行右侧任一条命令即可安装。安装源默认是 pnpm 注册表；中国大陆可切换到 npmmirror。使用 GitHub 地址安装时仍会直连 GitHub。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">03</span>
+              <div>
+                <h3>重启并刷新界面</h3>
+                <p>安装后重启 <code>dsh web</code>，再硬刷新浏览器页面。输入框下方会与内置胶囊并排出现费用胶囊。</p>
+              </div>
+            </div>
+            <div class="step">
+              <span class="step__no">04</span>
+              <div>
+                <h3>按自己的价格表校准</h3>
+                <p>插件只内置 DeepSeek 官方价格，其他供应商需要自行添加条目。打开「Token 费用」设置页，或直接编辑 <code>token-fee.json</code>，保存后即时生效。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">DSH 命令行 · 安装插件</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制安装命令"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-comment"># 从 npm 安装</span>
+<span class="code-cmd">dsh plugin --profile web add "@lantiosity/dsh-token-fee"</span>
+
+<span class="code-comment"># 或从 GitHub 安装</span>
+<span class="code-cmd">dsh plugin --profile web add "github:lantiosity/dsh-token-fee"</span>
+
+<span class="code-comment"># 安装后：重启 dsh web，再硬刷新浏览器</span></code></pre>
+            </div>
+            <div class="code-card">
+              <div class="code-card__bar">
+                <span class="code-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="code-card__title">token-fee.json · 价格配置示例</span>
+                <button class="code-copy" type="button" data-copy aria-label="复制价格配置示例"><span data-copy-label>复制</span></button>
+              </div>
+              <pre><code><span class="code-accent">{</span>
+  <span class="code-key">"version"</span>: <span class="code-string">1</span>,
+  <span class="code-key">"exchangeRates"</span>: <span class="code-accent">{</span> <span class="code-key">"USD"</span>: <span class="code-string">7.2</span> <span class="code-accent">}</span>,
+  <span class="code-key">"entries"</span>: <span class="code-accent">[]</span>
+<span class="code-accent">}</span></code></pre>
+            </div>
+            <div class="note note--info">
+              <strong>价格判断留给使用者</strong>
+              <p>同一模型走不同供应商、网关或自建代理时价格不同，用官方价去套第三方账单只会得到错误数字。因此插件不为其他供应商内置价格，只按你配置的条目计算。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="details" aria-labelledby="details-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker__no">03</span><span class="kicker__slash">/</span>PROJECT FILE</p>
+          <h2 class="section-title" id="details-title">项目信息与入口。</h2>
+          <p class="section-desc">面向 DeepSeek Harness 网页端开发，兼容范围与配置细节以官方仓库 README 为准；MIT 许可，可自由使用、修改与分发。</p>
+        </header>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <span class="eyebrow">LINKS</span>
+            <ul class="link-list">
+              <li><a href="https://github.com/lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.npmjs.com/package/@lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">npm 安装包 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/dsh-token-fee/releases" target="_blank" rel="noopener noreferrer" data-release-project="dsh-token-fee" data-release="stable-link">GitHub Releases <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/lantiosity/dsh-token-fee/issues" target="_blank" rel="noopener noreferrer">问题反馈 <span aria-hidden="true">↗</span></a></li>
+              <li><a href="/">返回个人主页 <span aria-hidden="true">←</span></a></li>
+            </ul>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">DETAILS</span>
+            <dl class="kv">
+              <div><dt>类型</dt><dd>DeepSeek Harness 网页端插件</dd></div>
+              <div><dt>许可</dt><dd>MIT</dd></div>
+              <div><dt>语言</dt><dd>JavaScript</dd></div>
+              <div><dt>包名</dt><dd>@lantiosity/dsh-token-fee</dd></div>
+              <div><dt>兼容</dt><dd>面向 dsh web；README 记录兼容 0.1.5-rc.1 起版本，并核对至 0.2.2-rc.3 契约</dd></div>
+              <div><dt>界面</dt><dd>中英双语</dd></div>
+            </dl>
+          </article>
+          <article class="info-card">
+            <span class="eyebrow">RELEASE TRACKING</span>
+            <p>当前最新稳定版为 <strong data-release-project="dsh-token-fee" data-release="stable-version">v0.6.2</strong>。版本号与 GitHub Release 链接会随 Release 自动同步；npm 发布节奏可能独立于 GitHub Release，以两个入口为准。</p>
+            <div class="release-links">
+              <a href="https://github.com/lantiosity/dsh-token-fee/releases" target="_blank" rel="noopener noreferrer">全部 Release <span aria-hidden="true">↗</span></a>
+              <a href="https://www.npmjs.com/package/@lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">npm 包页面 <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="small-note">部分子代理若运行在 DSH 之外（如 ACP、Codex 等），没有 DSH 会话日志可供统计，会在面板中显示为「未产生用量」。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section more" aria-labelledby="more-title">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">MORE <span class="kicker__slash">/</span> 其他项目</p>
+          <h2 class="section-title" id="more-title">继续逛逛其他作品。</h2>
+          <a class="text-link more__link" href="/#work">在主页查看全部 <span aria-hidden="true">↗</span></a>
+        </header>
+        <nav class="more-grid" aria-label="其他项目产品页">
+          <a class="more-card" href="../LanStock/"><span class="more-card__top"><span>01 / 产品</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>LanStock</strong><small>本地优先的电子元器件库存软件</small></span></a>
+          <a class="more-card" href="../WHUCourseSeek/"><span class="more-card__top"><span>02 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>珞珈课寻</strong><small>武汉大学全校课表检索</small></span></a>
+          <a class="more-card" href="../IP6557/"><span class="more-card__top"><span>03 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>IP6557 快充监测模块</strong><small>STM32 桌充监测固件</small></span></a>
+          <a class="more-card" href="../WireLink/"><span class="more-card__top"><span>04 / 硬件</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>WireLink</strong><small>ESP32-S3 远程烧录器</small></span></a>
+          <a class="more-card" href="../AStockHelper/"><span class="more-card__top"><span>06 / 桌面</span><span class="more-card__arrow" aria-hidden="true">↗</span></span><span><strong>AStockHelper</strong><small>A 股实时行情桌面小组件</small></span></a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <a class="brand" href="/" aria-label="lantiosity / workbench，返回个人主页"><span class="brand__name">lantiosity</span><span class="brand__sub">/ workbench</span></a>
+        <p class="footer__tag">把想法，做成能运行的东西。</p>
+        <nav class="footer__nav" aria-label="页脚导航">
+          <a class="footer__home" href="/"><span aria-hidden="true">←</span> 返回个人主页</a>
+          <a href="/#work">全部作品</a>
+          <a href="https://github.com/lantiosity/dsh-token-fee" target="_blank" rel="noopener noreferrer">GitHub 仓库 <span aria-hidden="true">↗</span><span class="sr-only">（在新标签页打开）</span></a>
+        </nav>
+      </div>
+      <div class="footer__base">
+        <span>© 2026 lantiosity</span>
+        <span>本页为「dsh-token-fee」产品页</span>
+        <a href="/">返回主页 <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/release-tracker.js" defer></script>
+  <script src="../assets/js/product.js" defer></script>
+</body>
+</html>

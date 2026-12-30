@@ -14,9 +14,11 @@ Source fonts (all SIL Open Font License 1.1, from https://github.com/google/font
     IBMPlexMono-Medium.ttf   ofl/ibmplexmono/IBMPlexMono-Medium.ttf
     InstrumentSerif-Italic.ttf  ofl/instrumentserif/InstrumentSerif-Italic.ttf
 
-Only characters that appear in index.html, 404.html, scripts/og-template.html and
-assets/js/main.js are kept. Re-run this script whenever you add new Chinese copy,
-then commit the updated fonts.
+The main-site fonts keep characters from index.html, 404.html,
+scripts/og-template.html and assets/js/main.js. Separate product-page fonts keep
+characters from the five static project pages (LanStock is built separately in
+LanStock/). Re-run this script whenever you add new Chinese copy, then commit
+the updated fonts.
 """
 from __future__ import annotations
 
@@ -40,13 +42,10 @@ EXTRA_CHARS = (
 )
 
 
-def collect_text() -> str:
-    parts = [
-        (ROOT / "index.html").read_text(encoding="utf-8"),
-        (ROOT / "404.html").read_text(encoding="utf-8"),
-        (ROOT / "scripts" / "og-template.html").read_text(encoding="utf-8"),
-        (ROOT / "assets" / "js" / "main.js").read_text(encoding="utf-8"),
-    ]
+PRODUCT_DIRS = ("WHUCourseSeek", "IP6557", "WireLink", "dsh-token-fee", "AStockHelper")
+
+
+def extract_chars(parts: list[str]) -> str:
     raw = "\n".join(parts)
     # Strip tags, scripts, styles and comments so only real page text is kept.
     raw = re.sub(r"<script\b[^>]*>.*?</script>", " ", raw, flags=re.S | re.I)
@@ -60,6 +59,25 @@ def collect_text() -> str:
     chars.discard("\r")
     chars.discard("\t")
     return "".join(sorted(chars))
+
+
+def collect_text() -> str:
+    return extract_chars([
+        (ROOT / "index.html").read_text(encoding="utf-8"),
+        (ROOT / "404.html").read_text(encoding="utf-8"),
+        (ROOT / "scripts" / "og-template.html").read_text(encoding="utf-8"),
+        (ROOT / "assets" / "js" / "main.js").read_text(encoding="utf-8"),
+    ])
+
+
+def collect_product_text() -> str:
+    parts = [
+        (ROOT / directory / "index.html").read_text(encoding="utf-8")
+        for directory in PRODUCT_DIRS
+    ]
+    parts.append((ROOT / "assets" / "js" / "product.js").read_text(encoding="utf-8"))
+    parts.append((ROOT / "assets" / "js" / "release-tracker.js").read_text(encoding="utf-8"))
+    return extract_chars(parts)
 
 
 def make_subset(src: Path, dest: Path, text: str, wght: float | None = None) -> None:
@@ -107,6 +125,12 @@ def main() -> None:
     make_subset(sources / "SpaceGrotesk.ttf", FONT_DIR / "space-grotesk.woff2", text)
     make_subset(sources / "IBMPlexMono-Medium.ttf", FONT_DIR / "ibm-plex-mono-500.woff2", text)
     make_subset(sources / "InstrumentSerif-Italic.ttf", FONT_DIR / "instrument-serif-italic.woff2", text)
+
+    # Product pages load their own Chinese subsets so the homepage stays light.
+    product_text = collect_product_text()
+    print(f"\nProduct pages: keeping {len(product_text)} unique characters.")
+    make_subset(sources / "NotoSerifSC.ttf", FONT_DIR / "product-serif.woff2", product_text, wght=900)
+    make_subset(sources / "NotoSansSC.ttf", FONT_DIR / "product-sans.woff2", product_text)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 [LanStock](https://lantiosity.github.io/LanStock/) 的公开产品主页，介绍这款**本地优先、多端同步的电子元器件库存管理软件**：从立创订单与包装扫码入库、BOM 配料出库，到 Git 端到端加密同步与团队服务器集中存储。LanStock 现已正式公开源码与安装包。
 
-主页现作为子站点托管在个人主页仓库 `lantiosity.github.io` 的 `LanStock/` 目录中，访问地址为 `/LanStock/`。
+主页现作为子站点托管在个人主页仓库 `lantiosity.github.io` 的 `LanStock/` 目录中，访问地址为 `/LanStock/`。页头与页脚都提供“返回主页”入口，可回到个人主页；全站文本不可选中，鼠标点击不保留焦点环，键盘焦点环保持可见。
 
 - **在线访问**：<https://lantiosity.github.io/LanStock/>
 - **官方仓库**：<https://github.com/lantiosity/LanStock>
@@ -13,7 +13,7 @@
 
 > **仓库说明**：LanStock 产品主页由根仓库 `lantiosity.github.io` 的 `LanStock/` 目录维护，并由根仓库 `.github/workflows/pages.yml` 统一构建发布到 `https://lantiosity.github.io/LanStock/`。LanStock 软件本身的源码、文档与 Release 位于独立官方仓库 [lantiosity/LanStock](https://github.com/lantiosity/LanStock)。
 
-> **版本状态**：最新稳定版为 **v0.1.3**，提供 Windows / Linux / Android 安装包；**v0.2.0-rc.1** 为预发布版，可提前体验立创资料与价格补全、应用内更新等新功能。下载时请从官方 Releases 获取并核对 `SHA256SUMS.txt`。
+> **版本状态**：静态回退快照以最新稳定版 **v0.1.3** 为主，提供 Windows / Linux / Android 安装包；**v0.2.0-rc.1** 为预发布版，可提前体验立创资料与价格补全、应用内更新等新功能。线上版本号、下载链接与 JSON-LD 自动读取根目录发布的 `/release-data.json`，最新值以 GitHub Releases 为准。下载时请从官方 Releases 获取并核对 `SHA256SUMS.txt`。
 
 ![LanStock 产品主页桌面端预览](docs/preview-desktop.jpg)
 
@@ -23,7 +23,7 @@
 
 | 区块 | 内容 |
 | --- | --- |
-| 首屏 | 品牌主张、产品界面实拍、关键数字、v0.1.3 版本与公开状态 |
+| 首屏 | 品牌主张、产品界面实拍、关键数字、版本与公开状态（由 Release 清单自动绑定） |
 | 工作流 | 入库 / 库存 / 出库 / 追溯四个可切换场景 |
 | 核心能力 | 立创小包扫码、BOM 配料、全局搜索、可审计冲正、多格式备份 |
 | 多端与协作 | Git 端到端加密同步（AES-256-GCM、OAuth 设备授权）与团队服务器（自托管、本地缓存）两种方式 |
@@ -34,11 +34,13 @@
 
 ## 设计与技术
 
-- **纯静态站点**：Vite 8 + TypeScript 7，无运行时框架；图标使用 Lucide（构建时按需打包），交互使用原生 DOM API。
+- **纯静态站点**：Vite 8 + TypeScript 7，无运行时框架；图标使用 Lucide（构建时按需打包），交互使用原生 DOM API；运行时只额外请求同源的 `/release-data.json`，失败时保留静态回退。
 - **品牌视觉**：沿用 LanStock 的松柏绿、琥珀橙与纸张质感；标题使用思源宋体，拉丁文字与数字使用 Manrope，代码使用 JetBrains Mono。
 - **真实素材**：界面截图来自 LanStock 官方仓库 `docs/screenshots`，统一转为 WebP 并提供 720w / 480w 响应式小图；品牌图标来自产品本身。
-- **自托管字体**：全部字体随站点打包，不请求第三方 CDN。中文标题字体通过 `scripts/subset-font.py` 裁剪为页面所需字符，约 200 KB。
-- **可访问性**：语义化结构、跳至主内容链接、可见焦点、标签页完整键盘操作、`aria-*` 状态同步、`prefers-reduced-motion` 适配；11 组 axe 扫描全部通过。
+- **自托管字体**：全部字体随站点打包，不请求第三方 CDN。中文标题字体通过 `scripts/subset-font.py` 裁剪为页面所需字符（当前约 203 KB）。
+- **文本与焦点**：全局 `user-select: none`（含 `-webkit-` 前缀），表单输入与可编辑区域保留可选中性；鼠标与触屏点击不显示焦点环，键盘 Tab 焦点环保持可见。
+- **返回主页**：页头 `.nav-home` 与页脚 `.footer-home` 均指向 `/`，移动端保留页头入口。
+- **可访问性**：语义化结构、跳至主内容链接、可见焦点、标签页完整键盘操作、`aria-*` 状态同步、`prefers-reduced-motion` 适配；11 组 axe 扫描（539 项规则检查）全部通过。
 - **点击反馈**：鼠标与触屏点击不保留 focus outline，并关闭系统 tap highlight；键盘操作仍保留可见焦点环。
 - **SEO 与分享**：中文元数据、canonical、Open Graph / Twitter 卡片、JSON-LD、`sitemap.xml`、`robots.txt` 与 `site.webmanifest`；社交分享图由 `scripts/generate-og.mjs` 生成（1200×630）。
 - **响应式**：为 320 / 390 / 768 / 1024 / 1440 px 等视口设计，移动端提供全屏下拉导航、单列卡片与触控友好的标签切换。
@@ -56,12 +58,14 @@ pnpm run preview  # 预览生产构建：http://127.0.0.1:4173
 
 构建配置中 `base: './'`，生成的资源全部使用相对路径，因此可以直接部署在 `/LanStock/` 子路径下。
 
+页面运行时会请求站点根目录的 `/release-data.json`（开发/独立预览时相对当前页面为 `../release-data.json`）。单独执行 `pnpm run preview` 时通常没有这份清单，页面会保留静态回退版本与链接；要联调整合站点与自动更新，请按根 README 的“版本自动追踪”与“本地预览”说明，从仓库根提供 `release-data.json` 后访问 `/LanStock/`。
+
 ## 验证
 
 先构建并保持 `pnpm run preview` 运行，再执行：
 
 ```bash
-pnpm exec playwright test     # 12 项端到端场景：导航、标签页、复制、下载与仓库链接、FAQ、移动菜单、横向溢出
+pnpm exec playwright test     # 13 项端到端场景：导航、标签页、复制、下载与仓库链接、Release 自动绑定、FAQ、移动菜单、横向溢出
 pnpm run test:a11y            # 11 组 axe 扫描（WCAG 2.2 A/AA 与 best-practice）
 ```
 
@@ -82,7 +86,7 @@ $env:LANSTOCK_SOURCE = 'F:\Project\Multiplatform\01_LanStock_261228'
 pnpm run assets
 ```
 
-该命令会生成全尺寸 WebP、720w / 480w 小图，并复制 favicon 与 PWA 图标。若修改了页面中文文案，请重新生成思源宋体子集：
+该命令会生成全尺寸 WebP、720w / 480w 小图，并复制 favicon 与 PWA 图标。若修改了页面中文文案或 `src/release-sync.ts` 中的状态文案，请重新生成思源宋体子集：
 
 ```bash
 pip install fonttools brotli
@@ -115,6 +119,7 @@ LanStock/
 │  └─ audit.mjs                   # axe 无障碍审计
 ├─ src/
 │  ├─ main.ts                     # 导航、标签页、复制、FAQ、滚动显现
+│  ├─ release-sync.ts             # 读取 /release-data.json，更新版本、链接与 JSON-LD
 │  ├─ assets/                     # 自托管字体（精简子集）
 │  └─ styles/                     # base / sections / responsive
 ├─ tests/site.spec.ts             # Playwright 端到端测试
@@ -124,12 +129,12 @@ LanStock/
 
 ## 部署
 
-由仓库根目录的 `.github/workflows/pages.yml` 统一发布：工作流先准备个人主页的静态文件，再安装本目录的依赖并执行 `pnpm run build`，把 `dist/` 复制到 `_site/LanStock/`，最后一次性部署到 GitHub Pages。推送到 `main` 或在 Actions 页面手动触发即可；不需要额外密钥或环境变量。
+由仓库根目录的 `.github/workflows/pages.yml` 统一发布：工作流先准备个人主页与五个产品页的静态文件，再安装本目录的依赖并执行 `pnpm run build`，把 `dist/` 复制到 `_site/LanStock/`；随后 `Sync latest GitHub releases` 步骤使用内置 `GITHUB_TOKEN` 运行 `scripts/fetch-releases.mjs`，将最新清单写到 `_site/release-data.json`（失败时读取仓库根目录的回退清单），最后一次性部署到 GitHub Pages。推送 `main`、在 Actions 页面手动触发，或每 6 小时的定时任务都会重新生成清单；不需要额外密钥或自定义 Secret。
 
 ## 内容与素材说明
 
-- 产品能力、边界与安全描述依据 [LanStock 官方仓库](https://github.com/lantiosity/LanStock) 的 README、用户指南与架构说明整理；页面以 **v0.1.3** 为最新稳定版，并在下载区与常见问题中说明 **v0.2.0-rc.1** 预发布版。
-- 下载入口统一指向官方 GitHub Releases；发布新版本后，请同步更新页面中的版本号、下载文案与测试断言。
+- 产品能力、边界与安全描述依据 [LanStock 官方仓库](https://github.com/lantiosity/LanStock) 的 README、用户指南与架构说明整理；静态回退以 **v0.1.3** 为最新稳定版，并在下载区与常见问题中说明 **v0.2.0-rc.1** 预发布版；线上版本显示由 `/release-data.json` 自动更新。
+- 下载入口统一指向官方 GitHub Releases；页面中的版本号、稳定版下载链接与 JSON-LD 的 `softwareVersion` / `downloadUrl` 由 Release 清单驱动，发布新版本后无需修改页面。需要时再更新静态回退与测试中的版本断言即可。
 - `docs/preview-desktop.jpg` 与 `docs/preview-mobile.jpg` 为当前主页的预览截图；界面截图更新方式见“更新素材”一节。
 - 字体 Manrope、JetBrains Mono、Noto Serif SC 均依据 SIL Open Font License 使用，许可文本位于 [public/licenses](public/licenses)。
 - LanStock 名称、品牌图标与产品界面截图用于 LanStock 产品展示；如需复用请先确认授权。
