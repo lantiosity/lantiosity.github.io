@@ -79,12 +79,16 @@ test.describe('LanStock 主页：内容与基础体验', () => {
     expect(linkReport.duplicates).toEqual([]);
     expect(linkReport.externalWithoutRel).toEqual([]);
     expect(linkReport.imagesWithoutAlt).toBe(0);
-    expect(linkReport.githubLinks).toContain(
-      'https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock'
-    );
-    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/lantiosity.github.io/issues');
+    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock');
+    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock/releases/latest');
+    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/LanStock/issues');
+    expect(linkReport.githubLinks).toContain('https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock');
     expect(
-      linkReport.githubLinks.every((href) => href.startsWith('https://github.com/lantiosity/lantiosity.github.io'))
+      linkReport.githubLinks.every(
+        (href) =>
+          href.startsWith('https://github.com/lantiosity/LanStock') ||
+          href === 'https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock'
+      )
     ).toBe(true);
     expect(linkReport.canonical).toBe('https://lantiosity.github.io/LanStock/');
     expect(linkReport.ogImage).toBe('https://lantiosity.github.io/LanStock/og-image.png');
@@ -199,6 +203,13 @@ test.describe('LanStock 主页：交互组件', () => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: new URL(page.url()).origin });
     const copyButton = page.locator('#copy-command');
 
+    await expect(page.locator('.download-bar')).toContainText('v0.1.3');
+    await expect(page.locator('.download-bar')).toContainText('v0.2.0-rc.1');
+    await expect(
+      page.locator('.download-bar a[href="https://github.com/lantiosity/LanStock/releases/latest"]')
+    ).toBeVisible();
+    await expect(page.locator('.download-bar a[href="https://github.com/lantiosity/LanStock"]')).toBeVisible();
+
     await expect(copyButton).toContainText('复制命令');
     await expect(page.locator('#start-panel-local')).toContainText('pnpm install');
     await expect(page.locator('#start-panel-local')).toContainText('pnpm start');
@@ -230,7 +241,7 @@ test.describe('LanStock 主页：交互组件', () => {
   test('常见问题同一时间只展开一项', async ({ page }) => {
     await page.goto('./#faq', { waitUntil: 'networkidle' });
     const items = page.locator('.faq-item');
-    await expect(items).toHaveCount(6);
+    await expect(items).toHaveCount(7);
     await expect(items.nth(0)).toHaveAttribute('open', '');
 
     await items.nth(1).locator('summary').click();
@@ -245,6 +256,12 @@ test.describe('LanStock 主页：交互组件', () => {
 
     await items.nth(3).locator('summary').click();
     await expect(page.locator('.faq-item[open]')).toHaveCount(0);
+
+    await items.nth(6).locator('summary').click();
+    await expect(items.nth(6)).toHaveAttribute('open', '');
+    await expect(page.locator('.faq-item[open]')).toHaveCount(1);
+    await expect(items.nth(6)).toContainText('已正式公开');
+    await expect(items.nth(6)).toContainText('SHA256SUMS.txt');
   });
 });
 

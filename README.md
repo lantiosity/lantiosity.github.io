@@ -40,7 +40,7 @@
 
 | 项目 | 主页引用的事实 | 链接 |
 | --- | --- | --- |
-| LanStock | 本地优先、多端同步的电子元器件库存软件；立创订单 / 扫码 / 商城 / 手动入库、BOM 齐套与 FIFO、可撤销流水、Git 端到端加密同步、团队服务器、Windows / Linux / Android / Web；软件源码未公开 | [产品主页](https://lantiosity.github.io/LanStock/) · [主页源码](https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock) |
+| LanStock | 本地优先、多端同步的电子元器件库存软件；立创订单 / 扫码 / 商城 / 手动入库、BOM 齐套与 FIFO、可撤销流水、四套主题、标签打印、Git 端到端加密同步、团队服务器、Windows / Linux / Android / Web；源码与安装包已正式公开，最新稳定版 v0.1.3，另有 v0.2.0-rc.1 预发布 | [产品主页](https://lantiosity.github.io/LanStock/) · [官方仓库](https://github.com/lantiosity/LanStock) · [Releases](https://github.com/lantiosity/LanStock/releases) · [本页源码](https://github.com/lantiosity/lantiosity.github.io/tree/main/LanStock) |
 | 珞珈课寻 | 武汉大学全校课表检索 Windows 便携桌面版，数据落盘加密，覆盖 2021–2026 学年，最新版 v1.1.4 | [仓库](https://github.com/lantiosity/WHUCourseSeek-app) · [Releases](https://github.com/lantiosity/WHUCourseSeek-app/releases/latest) |
 | IP6557 快充监测模块 | STM32F103C6T6A 固件；INA226 计量、ST7735 显示、能量与时长统计、NTC 风扇调速 | [仓库](https://github.com/lantiosity/IP6557-FastChargeModule) |
 | WireLink 远程烧录器 | ESP32-S3 固件（CMSIS-DAP、USB、Wi-Fi、BLE）与 Windows 主机（C#）；作者描述中的名称 “WireLink” | [固件](https://github.com/lantiosity/Remote-Programmer-Firmware) · [主机](https://github.com/lantiosity/Remote-Programmer-Host) |
@@ -50,7 +50,7 @@
 其他说明：
 
 - **头像**：来自 GitHub 公开头像（`avatars.githubusercontent.com/u/64532960`），本地转为 WebP 使用。
-- **LanStock 截图**：来自公开产品主页的界面实拍（演示数据），已注明“界面实拍 / 界面示意”。
+- **LanStock 截图**：来自 LanStock 官方仓库的界面截图（演示数据），页面已注明“界面实拍 / 演示数据”。
 - **联系邮箱**：`ytisoitnal@outlook.com`，来自公开仓库 WHUCourseSeek-app 的 README。如需更换，请同时替换 [index.html](index.html) 中两处 `ytisoitnal@outlook.com`（`mailto:` 链接与复制按钮的 `data-copy-email`）。
 - 卡片里的终端、课表、充电读数、费用与行情数字均为**界面示意**，不代表实时数据或真实账单。
 - 公开仓库不等于已授予开源许可：只有明确标注 MIT 的项目使用了“MIT”字样，其余只写“查看仓库 / 公开说明”。
@@ -68,10 +68,14 @@ python -m http.server 4173 --bind 127.0.0.1
 
 ## LanStock 产品主页（子站点）
 
-LanStock 产品主页由本仓库的 [`LanStock/`](LanStock/) 目录维护，对外地址为 **<https://lantiosity.github.io/LanStock/>**，随个人主页一同构建与发布。
+LanStock 已正式公开，源码、文档与安装包见官方仓库 **[lantiosity/LanStock](https://github.com/lantiosity/LanStock)** 与 **[GitHub Releases](https://github.com/lantiosity/LanStock/releases)**。最新稳定版为 **v0.1.3**（提供 Windows / Linux / Android 安装包），**v0.2.0-rc.1** 为预发布版。
 
+产品主页由本仓库的 [`LanStock/`](LanStock/) 目录维护，对外地址为 **<https://lantiosity.github.io/LanStock/>**，随个人主页一同构建与发布。
+
+- **官方仓库**：<https://github.com/lantiosity/LanStock>
+- **安装包下载**：<https://github.com/lantiosity/LanStock/releases>
 - **源码与说明**：[LanStock/README.md](LanStock/README.md)
-- **技术栈**：Vite 8 + TypeScript 7 + 自托管字体，使用真实的 LanStock 0.1.1 产品截图，支持响应式、键盘操作与 `prefers-reduced-motion`
+- **技术栈**：Vite 8 + TypeScript 7 + 自托管字体，使用来自 LanStock 官方仓库的真实产品截图，支持响应式、键盘操作与 `prefers-reduced-motion`
 - **构建**：在 `LanStock/` 目录执行 `pnpm install` 与 `pnpm run build`，产物输出到 `LanStock/dist/`；根仓库 Pages 工作流会把它原样发布到 `_site/LanStock/`
 - **本地预览与测试**：
 
@@ -137,7 +141,7 @@ LanStock 产品主页由本仓库的 [`LanStock/`](LanStock/) 目录维护，对
 - **回归测试 56 项全部通过**：默认浅色与刷新后主题记忆、跳到主内容链接、移动菜单（焦点进入 / Esc 关闭 / 焦点返回 / 背景 `inert` / 锁定滚动）、作品筛选（含筛选后无空白卡片的即时呈现）、复制邮箱及按钮状态复位、滚动高亮、`prefers-reduced-motion` 降级、关闭 JavaScript 时的可读可导航降级。
 - **DOM 与 SEO 审核 23 项通过**：唯一 H1、标题层级不跳级、全部图片有替代文本、内部锚点均可达、ARIA 引用有效、`target="_blank"` 均带 `noopener`、canonical / Open Graph / JSON-LD 与自定义 404 正常。
 - **HTML 与可访问性**：`html-validate` 对 `index.html` 与 `404.html` 均无报错；axe-core 4.10.3 在浅色桌面、深色桌面、移动菜单展开态与 404 页上均为 **0 违规**。渐变及叠层背景上的对比度被 axe 归为需人工判断项（incomplete）；关键文字配色已另行计算对比度，作品示意中的浅色小字也已加深到可读标准。
-- **LanStock 子站点**：`pnpm run build`（`tsc --noEmit` + Vite 8）通过；12 项 Playwright 端到端场景在独立预览与合并后的 `/LanStock/` 子路径下均通过；11 组 axe 扫描累计 528 项规则检查，0 违规。
+- **LanStock 子站点**：`pnpm run build`（`tsc --noEmit` + Vite 8）通过；12 项 Playwright 端到端场景在独立预览与合并后的 `/LanStock/` 子路径下均通过；11 组 axe 扫描累计 539 项规则检查，0 违规。
 - **点击高亮**：20 项专项检查通过，覆盖个人主页、LanStock 子站点与 404 的鼠标点击、触屏轻点、移动菜单与键盘 Tab 焦点环。
 - **Lighthouse 13.9.1（本地预览，移动端）**：性能 **95** / 无障碍 **100** / 最佳实践 **100** / SEO **100**（FCP 1.4 s、LCP 1.4 s、TBT 260 ms、CLS 0.013）。线上 GitHub Pages 的得分会随网络与 CDN 条件略有浮动。
 
@@ -150,7 +154,7 @@ LanStock 产品主页由本仓库的 [`LanStock/`](LanStock/) 目录维护，对
 3. 仓库 Settings → Pages → Source 应为 **GitHub Actions**；
 4. 自定义域名不需要 `CNAME`，默认地址即 <https://lantiosity.github.io/>。
 
-LanStock 子站点与个人主页共用同一 Pages 发布流程；`LanStock` 仓库名预留给 LanStock 正式发布的软件，不用于主页展示。
+LanStock 产品页与个人主页共用同一 Pages 发布流程；LanStock 软件本身在独立官方仓库中维护和发布。
 
 ## 许可与素材
 
